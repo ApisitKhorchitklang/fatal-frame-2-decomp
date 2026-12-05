@@ -29,7 +29,7 @@ options:
     ld_align_section_vram_end: False
     ld_align_segment_vram_end: False
     use_legacy_include_asm: False
-    section_order: [".text", ".data", ".rodata", ".bss"]
+    section_order: [".text", ".data", ".rodata", ".sdata", ".sbss", ".bss"]
 segments:
     - [0x0, databin, elf_header]
     - name: main
@@ -48,17 +48,12 @@ segments:
           - [0x27e0, asm, game/IngameScene]
           - [0x2f18, asm, game/MapAnim]
           - [0x4260, asm, game/MapDoor]
-          - [0x5938, asm, game/variable_h]
-          - [0x5940, asm, game/fixed_array_h]
           - [0x5960, asm, game/MapDraw]
-          - [0x6570, asm, lib/fixed_array_h_1]
           - [0x6590, asm, game/MapFog]
           - [0x6e90, asm, game/MapHit]
           - [0x7568, asm, game/MapLBuff]
           - [0x7810, asm, game/MapLight]
-          - [0x8f28, asm, lib/fixed_array_h_2]
           - [0x8f48, asm, game/MapLoad]
-          - [0xa3e8, asm, lib/fixed_array_h_3]
           - [0xa408, asm, game/MapObj]
           - [0xb540, asm, game/MapObjReg]
           - [0xd3f8, asm, game/MapPut]
@@ -82,9 +77,9 @@ segments:
           - [0x233c0, asm, game/anicode]
           - [0x23c00, asm, game/anim_2d]
           - [0x24120, asm, game/autoload]
-          - [0x24a88, asm, game/variable_h_1]
+          - [0x24a88, asm, game/bonus_shot]
           - [0x25b88, asm, game/camera_power_up]
-          - [0x25c68, asm, game/variable_h_2]
+          - [0x25c68, asm, game/center_circle]
           - [0x261c8, asm, game/center_cross]
           - [0x26478, asm, game/chapter_sel]
           - [0x26ce8, asm, game/charBB]
@@ -93,7 +88,7 @@ segments:
           - [0x27ab0, asm, game/clearmenu_top]
           - [0x283d0, asm, game/compress]
           - [0x293e0, asm, game/crystal]
-          - [0x29530, asm, game/variable_h_3]
+          - [0x29530, asm, game/damage_disp]
           - [0x296b8, c, game/debug]
           - [0x296d0, asm, game/dmaVif1]
           - [0x29c40, asm, game/door]
@@ -106,7 +101,6 @@ segments:
           - [0x2be48, c, game/eecdvd]
           - [0x2bf68, asm, game/effect]
           - [0x2e6a0, asm, game/effect_butterfly]
-          - [0x30740, asm, game/fixed_array_h_4]
           - [0x30760, asm, game/effect_ene]
           - [0x36d60, asm, game/effect_obj]
           - [0x3e4a8, asm, game/effect_oth]
@@ -118,9 +112,9 @@ segments:
           - [0x50ad0, asm, game/effect_sub]
           - [0x54068, asm, game/effect_torch]
           - [0x55c68, asm, game/ending]
-          - [0x55df8, asm, game/variable_h_4]
+          - [0x55df8, asm, game/ene_life]
           - [0x56290, asm, game/ene_mot_ctrl]
-          - [0x56508, asm, game/variable_h_5]
+          - [0x56508, asm, game/enemy]
           - [0x5b520, asm, game/enemy_act]
           - [0x640e8, asm, game/enemy_dat]
           - [0x64290, asm, game/ev_change]
@@ -129,7 +123,7 @@ segments:
           - [0x65660, asm, game/ev_exe]
           - [0x65b50, asm, game/ev_gaze]
           - [0x65c48, asm, game/ev_get]
-          - [0x65f78, asm, game/CFileName_h]
+          - [0x65f78, asm, game/ev_macro]
           - [0x6c780, asm, game/ev_main]
           - [0x6c8d0, asm, game/ev_open]
           - [0x6e270, asm, game/ev_phase]
@@ -139,16 +133,14 @@ segments:
           - [0x6f028, asm, game/ev_timer]
           - [0x6f308, asm, game/event_camera]
           - [0x70c40, asm, game/fade]
-          - [0x70eb8, asm, game/variable_h_6]
-          - [0x71a38, asm, game/variable_h_7]
+          - [0x70eb8, asm, game/fene_entry]
+          - [0x71a38, asm, game/filament]
           - [0x71f18, asm, game/file]
-          - [0x721f0, asm, game/variable_h_8]
+          - [0x721f0, asm, game/film_no]
           - [0x72488, asm, game/finder]
           - [0x73d30, asm, game/finder_camera]
           - [0x746e0, asm, game/fly_ctrl]
-          - [0x760a8, asm, game/fixed_array_h_5]
           - [0x760c8, asm, game/fod]
-          - [0x775b8, asm, game/fixed_array_h_6]
           - [0x775d8, asm, game/foot_se]
           - [0x77d68, asm, game/freq_camera]
           - [0x78000, asm, game/g2d_draw]
@@ -160,12 +152,12 @@ segments:
           - [0x7ccc0, asm, game/g3dGeom]
           - [0x7dc10, asm, game/g3dGsWrapper]
           - [0x7ec60, asm, game/g3dLight]
-          - [0x7ef88, asm, lib/stl_algo_h]
+          - [0x7ef88, asm, game/g3dLightEx]
           - [0x7fb78, c, game/g3dMath]
           - [0x7fc98, c, game/g3dMemory]
-          - [0x7fca8, asm, game/g3dAutoState_h]
+          - [0x7fca8, asm, game/g3dRenderTarget]
           - [0x80340, asm, game/g3dSprite]
-          - [0x807b8, asm, game/g3dResource_h]
+          - [0x807b8, asm, game/g3dTexture]
           - [0x80878, asm, game/g3dVif1]
           - [0x80ee8, asm, game/gallery]
           - [0x81b70, asm, game/gallery_disp]
@@ -178,26 +170,21 @@ segments:
           - [0x88c10, asm, game/gameover_menu_top]
           - [0x894f8, c, game/ghost_seal_door]
           - [0x895f8, asm, game/gphase]
-          - [0x89978, asm, lib/stl_algo_h_1]
-          - [0x8d780, asm, game/ctl_h]
-          - [0x8d7c0, asm, game/fixed_array_h_7]
+          - [0x89978, asm, game/gra3d]
           - [0x8d7e0, asm, game/gra3dBoundingBox]
-          - [0x8dd90, asm, game/xvector_h]
-          - [0x8de90, asm, game/gra3dConst_h]
+          - [0x8dd90, asm, game/gra3dConst]
           - [0x8deb0, asm, game/gra3dDma]
-          - [0x8e070, asm, lib/stl_algo_h_2]
-          - [0x8eba0, asm, lib/stl_algobase_h]
-          - [0x91e98, asm, game/g3dUtil_h]
-          - [0x92f20, asm, lib/stl_algo_h_3]
-          - [0x951f8, asm, game/fixed_array_h_8]
+          - [0x8e070, asm, game/gra3dMisc]
+          - [0x8eba0, asm, game/gra3dSGD]
+          - [0x91e98, asm, game/gra3dSGDData]
+          - [0x92f20, asm, game/gra3dShadow]
           - [0x95238, asm, game/gra3dTRI2]
           - [0x95690, asm, game/graphics]
           - [0x995a0, asm, game/heapctrl]
           - [0x997d0, asm, game/hina_pzl]
           - [0x9bae0, asm, game/hit_check_base]
-          - [0x9c858, asm, game/variable_h_9]
+          - [0x9c858, asm, game/hp_bar]
           - [0x9cb28, asm, game/ingame]
-          - [0x9e9e8, asm, game/variable_h_10]
           - [0x9eaa8, asm, game/ingame_effect]
           - [0xa0730, asm, game/item]
           - [0xa0c28, asm, game/kai_pzl]
@@ -261,7 +248,7 @@ segments:
           - [0xd2748, asm, game/menu_soul]
           - [0xd4a98, asm, game/menu_top]
           - [0xd6138, asm, game/message]
-          - [0xdb6d0, asm, game/mim_dat]
+          - [0xdb6d0, c, game/mim_dat]
           - [0xdb748, asm, game/mime]
           - [0xdcfb0, asm, game/mis_sel_disp]
           - [0xde240, asm, game/mission_ctl]
@@ -277,12 +264,11 @@ segments:
           - [0xe7200, asm, game/movie_room_menu]
           - [0xe8bf0, asm, game/movie_title]
           - [0xe9080, asm, game/my_malloc]
-          - [0xe9200, asm, game/variable_h_11]
-          - [0xeb580, asm, game/variable_h_12]
+          - [0xe9200, asm, game/n_equip_tray]
+          - [0xeb580, asm, game/n_plyr_camera]
           - [0xec700, asm, game/newgame]
           - [0xecc70, asm, game/obj_draw_ctrl]
           - [0xecfc0, asm, game/ol_load]
-          - [0xed4e8, asm, lib/ctl_h_1]
           - [0xed558, asm, game/option]
           - [0xee6f0, asm, game/option_disp]
           - [0xf0988, asm, game/outgame]
@@ -290,13 +276,12 @@ segments:
           - [0xf0e68, asm, game/pad]
           - [0xf1cc8, asm, game/pause]
           - [0xf24c8, asm, game/photo]
-          - [0xf5aa0, asm, game/variable_h_13]
-          - [0xf5c70, asm, game/variable_h_14]
+          - [0xf5aa0, asm, game/photo_charger]
+          - [0xf5c70, asm, game/photo_dat]
           - [0xf6598, asm, game/photo_make]
           - [0xf88d0, asm, game/play_data]
-          - [0xf8ce8, asm, game/variable_h_15]
-          - [0x1007c0, asm, game/man_data_h]
-          - [0x102320, asm, game/variable_h_16]
+          - [0xf8ce8, asm, game/player]
+          - [0x1007c0, asm, game/plyr_mdl]
           - [0x1023b8, asm, game/plyr_room_info]
           - [0x1029a8, asm, game/puzzle]
           - [0x1038c0, asm, game/roku_pzl]
@@ -309,18 +294,16 @@ segments:
           - [0x1092a8, asm, game/savepoint_top]
           - [0x109bf8, asm, game/scene]
           - [0x10cd20, asm, game/scene_effect]
-          - [0x10f680, asm, game/variable_h_17]
+          - [0x10f680, asm, game/search_mark]
           - [0x10f7e8, asm, game/setup]
           - [0x110038, asm, game/setup_menu]
           - [0x1130e0, asm, game/sis_algo]
-          - [0x113ea0, asm, game/man_data_h_1]
-          - [0x114c40, asm, game/variable_h_18]
+          - [0x113ea0, asm, game/sis_mdl]
           - [0x114cd0, asm, game/sister]
           - [0x11ac58, asm, game/soul_list]
-          - [0x11b178, asm, game/variable_h_19]
-          - [0x11b508, asm, game/variable_h_20]
+          - [0x11b178, asm, game/sp_chance]
+          - [0x11b508, asm, game/spirit_gage]
           - [0x11baf8, asm, game/spr_stack]
-          - [0x11bb68, asm, lib/xvector_h_1]
           - [0x11bbb8, asm, game/subtitle]
           - [0x11c170, asm, game/system]
           - [0x11ca18, asm, game/system_data_save]
@@ -463,7 +446,7 @@ segments:
           - [0x150600, asm, game/dp_bit_4]
           - [0x1506b8, asm, game/dp_bit_5]
           - [0x1506e8, asm, game/dp_bit_6]
-          - [0x150740, asm, game/dp_bit_7]
+          - [0x150740, asm, game/dp_bit_8]
           - [0x1507e0, asm, lib/frame_dwarf2]
           - [0x151d70, asm, lib/tinfo]
           - [0x152b70, asm, lib/new2]
@@ -471,9 +454,9 @@ segments:
           - [0x153208, asm, lib/libgcc2_11]
           - [0x1532b0, asm, game/fp_bit_1]
           - [0x153310, asm, game/fp_bit_2]
-          - [0x153340, asm, game/dp_bit_8]
-          - [0x153418, asm, game/dp_bit_9]
-          - [0x1534d8, asm, game/dp_bit_10]
+          - [0x153340, asm, game/dp_bit_9]
+          - [0x153418, asm, game/dp_bit_10]
+          - [0x1534d8, asm, game/dp_bit_11]
           - [0x1535f8, asm, lib/tinfo2]
           - [0x1541b0, asm, game/fp_bit_3]
           - [0x154268, asm, lib/abort]
@@ -529,15 +512,1027 @@ segments:
           - [0x15cf48, asm, lib/lseekr]
           - [0x15cfa8, asm, lib/readr]
           - [0x15d008, asm, game/cache]
-          - [0x15d288, asm, game/dp_bit_11]
+          - [0x15d288, asm, game/dp_bit_12]
           - [0x1628d0, bin, vutext]
           - [0x16c330, bin, ctors_dtors_reginfo]
-          - [0x16c400, data, data]
+          - [0x16c400, data, game/FileSt]
+          - [0x16c410, data, game/FurnLoad]
+          - [0x16c510, data, game/IngameScene]
+          - [0x16c520, data, game/MapDoor]
+          - [0x171388, data, game/MapFog]
+          - [0x1713e0, data, game/MapHit]
+          - [0x171420, data, game/MapLight]
+          - [0x171618, data, game/MapObj]
+          - [0x1716d0, data, game/MapObjReg]
+          - [0x171778, data, game/MapSave]
+          - [0x174190, data, game/MapSky]
+          - [0x174d10, data, game/accessory]
+          - [0x179db0, data, game/acs_dat]
+          - [0x17c640, data, game/album]
+          - [0x17ca58, data, game/album_dat]
+          - [0x17fcb8, data, game/album_edit]
+          - [0x17fd58, data, game/btn_sprt_dat]
+          - [0x17ff38, data, game/caption_dat]
+          - [0x180138, data, game/center_circle]
+          - [0x180148, data, game/clear_flg]
+          - [0x180160, data, game/compress]
+          - [0x1801e0, data, game/crystal]
+          - [0x180288, data, game/crystal_dat]
+          - [0x181098, data, game/door_lock_dat]
+          - [0x1810d0, data, game/door_point_dat]
+          - [0x181120, data, game/effect]
+          - [0x1875b0, data, game/effect_butterfly]
+          - [0x188a80, data, game/effect_ene]
+          - [0x18a9e0, data, game/effect_obj]
+          - [0x1a1430, data, game/effect_oth]
+          - [0x1a1f50, data, game/effect_rdr]
+          - [0x1a2d10, data, game/effect_scr]
+          - [0x1a2d70, data, game/effect_sub]
+          - [0x1a2dc0, data, game/effect_torch]
+          - [0x1a36d0, data, game/ene_mot_ctrl]
+          - [0x1a39c0, data, game/enemy]
+          - [0x1a6850, data, game/enemy_act]
+          - [0x1a6ab8, data, game/enemy_dat]
+          - [0x1b34f8, data, game/ev_disp_dat]
+          - [0x1b3578, data, game/ev_macro]
+          - [0x1b5480, data, game/ev_main]
+          - [0x1b72e0, data, game/ev_open]
+          - [0x1b7b20, data, game/ev_talk_dat]
+          - [0x1b7b40, data, game/fade]
+          - [0x1b7b50, data, game/file]
+          - [0x1b7b80, data, game/file_dat]
+          - [0x1b7e00, data, game/finder]
+          - [0x1b8280, data, game/fly_ctrl]
+          - [0x1b83c0, data, game/fod]
+          - [0x1b9820, data, game/foot_se]
+          - [0x1ba128, data, game/freq_camera]
+          - [0x1ba170, data, game/g2d_draw]
+          - [0x1ba270, data, game/g2d_main]
+          - [0x1baf70, data, game/g3dDma]
+          - [0x1baf88, data, game/g3dCore]
+          - [0x1bafa0, data, game/g3dGsWrapper]
+          - [0x1bafa8, data, game/g3dCore_data1]
+          - [0x1bafb0, data, game/gallery]
+          - [0x1bafb4, data, game/g3dCore_data2]
+          - [0x1bafc0, data, game/gallery_data1]
+          - [0x1bafc4, data, game/g3dCore_data3]
+          - [0x1bafd0, data, game/gallery_data2]
+          - [0x1bafdc, data, game/g3dCore_data4]
+          - [0x1bb048, data, game/gallery_dat]
+          - [0x1bb050, data, game/g3dCore_data5]
+          - [0x1bbf08, data, game/game_data_save]
+          - [0x1bbf58, data, game/gameclear_dat]
+          - [0x1bc598, data, game/gameover_dat]
+          - [0x1bc5d8, data, game/gameover_menu_load]
+          - [0x1bc640, data, game/glob]
+          - [0x1bcb00, data, game/gphase]
+          - [0x1bd600, data, game/gra3d]
+          - [0x1bda40, data, game/gra3dConst]
+          - [0x1bdad0, data, game/gra3dShadow]
+          - [0x1bdf30, data, game/hina_pzl]
+          - [0x1bdf50, data, game/ingame]
+          - [0x1bdfd0, data, game/ingame_effect]
+          - [0x1be000, data, game/item]
+          - [0x1be1d0, data, game/item_dat]
+          - [0x1bebc8, data, game/kai_pzl]
+          - [0x1bec50, data, game/kaza2_pzl]
+          - [0x1bec98, data, game/kaza_pzl]
+          - [0x1bece0, data, game/key_cnf]
+          - [0x1bf060, data, game/loadgame]
+          - [0x1bf090, data, game/loading_dat]
+          - [0x1bf130, data, game/logo]
+          - [0x1bf190, data, game/m_plyr_camera]
+          - [0x1bf4a0, data, game/man_data]
+          - [0x1bf4e0, data, game/map_area_dat]
+          - [0x1c1970, data, game/map_bgm]
+          - [0x1c1d30, data, game/map_height]
+          - [0x1c1d50, data, game/map_rectangle]
+          - [0x1c1e88, data, game/map_reverb]
+          - [0x1c1f10, data, game/map_room_dat]
+          - [0x1c38c0, data, game/map_size_dat]
+          - [0x1c3a58, data, game/mc_set_data]
+          - [0x1c3a78, data, game/mc_title_dat]
+          - [0x1c3ab0, data, game/mdldat]
+          - [0x1c6cc8, data, game/menu]
+          - [0x1c6d20, data, game/menu_cam_edit]
+          - [0x1c6d80, data, game/menu_cam_top]
+          - [0x1c6da0, data, game/menu_camera_dat]
+          - [0x1c9300, data, game/menu_cmn]
+          - [0x1c9318, data, game/menu_cmn_dat]
+          - [0x1c98d8, data, game/menu_file]
+          - [0x1c9918, data, game/menu_file_dat]
+          - [0x1ca278, data, game/menu_glist_dat]
+          - [0x1ca6f8, data, game/menu_item]
+          - [0x1ca708, data, game/menu_item_dat]
+          - [0x1cb448, data, game/menu_map_dat]
+          - [0x1cbb68, data, game/menu_map_mapdata_dat]
+          - [0x1cdc88, data, game/menu_memo]
+          - [0x1cdca8, data, game/menu_memo_dat]
+          - [0x1ce4a8, data, game/menu_photo_dat]
+          - [0x1d0048, data, game/menu_radio_dat]
+          - [0x1d04e8, data, game/menu_top_dat]
+          - [0x1d0f48, data, game/message]
+          - [0x1d27f0, .data, game/mim_dat]
+          - [0x1d2940, data, game/mis_sel_disp]
+          - [0x1d2a58, data, game/mission_dat]
+          - [0x1d4018, data, game/mission_disp]
+          - [0x1d4058, data, game/mission_sel]
+          - [0x1d43e0, data, game/morph]
+          - [0x1d45b8, data, game/morph_dat]
+          - [0x1d4930, data, game/motion]
+          - [0x1dc440, data, game/movie_projecter]
+          - [0x1dc4c0, data, game/movie_room_menu]
+          - [0x1dc548, data, game/movie_title_dat]
+          - [0x1dd8a0, data, game/msg_box]
+          - [0x1dda20, data, game/msg_def_dat]
+          - [0x1dda38, data, game/msg_disp_dat]
+          - [0x1ddcd0, data, game/msg_win_dat]
+          - [0x1ddd00, data, game/n_equip_tray]
+          - [0x1dde10, data, game/n_finder_dat]
+          - [0x1deeb0, data, game/obj_draw_ctrl]
+          - [0x1deed8, data, game/ol_load]
+          - [0x1df0b8, data, game/option]
+          - [0x1df128, data, game/option_dat]
+          - [0x1e0f40, data, game/outgame_dat]
+          - [0x1e1040, data, game/pad]
+          - [0x1e1060, data, game/pause_dat]
+          - [0x1e1180, data, game/photo]
+          - [0x1e1398, data, game/photo_dat]
+          - [0x1e1b38, data, game/photo_make]
+          - [0x1e1d00, data, game/player]
+          - [0x1e2080, data, game/puzzle_hina_dat]
+          - [0x1e2760, data, game/puzzle_kaza_dat]
+          - [0x1e2d60, data, game/puzzle_roku_dat]
+          - [0x1e31d8, data, game/roku_pzl]
+          - [0x1e31f8, data, game/save_data]
+          - [0x1e32e0, data, game/save_load_dat]
+          - [0x1e3a60, data, game/save_point_dat]
+          - [0x1e3b30, data, game/savepoint_dat]
+          - [0x1e3d30, data, game/scene]
+          - [0x1e8050, data, game/scene_dat]
+          - [0x1e8b58, data, game/setup_dat]
+          - [0x1e9218, data, game/setup_menu]
+          - [0x1e9238, data, game/sis_algo]
+          - [0x1e92a0, data, game/sis_trpoint]
+          - [0x1f3590, data, game/sister]
+          - [0x1f4060, data, game/spirit_gage]
+          - [0x1f4080, data, game/subtitle]
+          - [0x1f40a0, data, game/system]
+          - [0x201860, data, game/title_dat]
+          - [0x201b80, data, game/snd_3d]
+          - [0x201b98, data, game/snd]
+          - [0x201bc0, data, game/snd_pcmstream]
+          - [0x201c10, data, game/encodes]
+          - [0x208e40, data, lib/eecdvd_1]
+          - [0x20a9e8, data, lib/eecdvd_2]
+          - [0x20a9f8, data, game/libdma]
+          - [0x20aa30, data, game/klib]
+          - [0x20aa40, data, game/thread]
+          - [0x20aa44, data, game/kprintf]
+          - [0x20aa4c, data, game/sifcmd]
+          - [0x20aa50, data, game/sifrpc]
+          - [0x20aa58, data, game/filestub]
+          - [0x20aaf4, data, game/iopheap]
+          - [0x20aaf8, data, game/eeloadfile]
+          - [0x20ab00, data, game/initsys]
+          - [0x20ab20, data, game/libosd]
+          - [0x20b2e0, data, game/exit]
+          - [0x20b2e8, data, game/alarm]
+          - [0x20ba90, data, game/timer]
+          - [0x20bab0, data, game/iopnotify]
+          - [0x20bab8, data, game/glue]
+          - [0x20bac0, data, game/tlbfunc]
+          - [0x20c110, data, game/libvu0]
+          - [0x20c150, data, game/libpad]
+          - [0x20c198, data, lib/libmc]
+          - [0x20c1c0, data, game/graphdev]
+          - [0x20c1e0, data, game/graphdev_1]
+          - [0x20c200, data, game/pack]
+          - [0x20c2a0, data, game/mpeg]
+          - [0x20c2c0, data, game/var]
+          - [0x20c340, data, game/mpc]
+          - [0x20c3e8, data, game/sdr_main]
+          - [0x20c400, data, game/sdr_cb]
+          - [0x20c430, data, game/ipuinit]
+          - [0x20c4b0, data, lib/libgcc2_9]
+          - [0x20c4b8, data, lib/libgcc2_10]
+          - [0x20c4cc, data, lib/frame_dwarf2]
+          - [0x20c4d0, data, lib/exception]
+          - [0x20c4d4, data, lib/tinfo]
+          - [0x20c4d8, data, lib/tinfo2]
+          - [0x20c4dc, data, lib/tinfo_data1]
+          - [0x20c4e0, data, lib/tinfo2_data1]
+          - [0x20c4e4, data, lib/tinfo_data2]
+          - [0x20c4e8, data, lib/tinfo2_data2]
+          - [0x20c4f0, data, lib/tinfo2_data3]
+          - [0x20c4f4, data, lib/tinfo_data3]
+          - [0x20c4f8, data, lib/tinfo2_data4]
+          - [0x20c500, data, lib/tinfo2_data5]
+          - [0x20c570, data, lib/impure]
+          - [0x20c868, data, lib/mallocr]
+          - [0x20ccc0, data, lib/mlock]
+          - [0x20ccc8, data, lib/locale]
+          - [0x20ccd0, data, game/ev_macro_data1]
+          - [0x20cd18, data, game/g3dRenderTarget]
+          - [0x20cda0, data, game/g3dTexture]
+          - [0x20cde0, data, game/man_data_data1]
+          - [0x20ce00, data, game/plyr_mdl]
+          - [0x20ce20, data, game/sis_mdl]
+          - [0x20ce40, data, lib/tinfo_data4]
+          - [0x20cf28, data, lib/exception_data1]
+          - [0x20cf68, data, lib/tinfo2_data6]
           - [0x20d010, bin, eh_frame]
-          - [0x231500, data, rodata]
-          - [0x240580, bin, gcc_except_table]
-          - [0x240700, bin, lit4]
-          - [0x241900, data, sdata]
-          - { start: 0x244f90, type: bss, vram: 0x344000, name: bss }
+          - [0x231500, rodata, game/gra3dSGDData]
+          - [0x231510, rodata, game/g3dCore_rodata6]
+          - [0x231518, rodata, game/MapAnim]
+          - [0x231550, rodata, game/g3dCore_rodata7]
+          - [0x231600, rodata, game/effect_oth_rodata1]
+          - [0x231660, rodata, game/MapObj_rodata1]
+          - [0x231680, rodata, game/g3dCore_rodata8]
+          - [0x2316b0, rodata, game/MapObj_rodata2]
+          - [0x2316c0, rodata, game/MapSky_rodata1]
+          - [0x231700, rodata, game/MapObj_rodata3]
+          - [0x231790, rodata, game/MapObjReg_rodata1]
+          - [0x231840, rodata, game/MapSave_rodata1]
+          - [0x231880, rodata, game/MapSky_rodata2]
+          - [0x231910, rodata, game/MapSp]
+          - [0x231940, rodata, game/effect_scr_rodata1]
+          - [0x231948, rodata, game/MapSp_rodata1]
+          - [0x231960, rodata, game/SpriteCmn]
+          - [0x231980, rodata, game/effect_oth_rodata2]
+          - [0x2319a0, rodata, game/accessory_rodata1]
+          - [0x2319b8, rodata, game/album_disp]
+          - [0x231af0, rodata, game/g3dCore_rodata9]
+          - [0x231b08, rodata, game/album_disp_rodata1]
+          - [0x231ba0, rodata, game/g3dCore_rodata10]
+          - [0x231bb8, rodata, game/album_disp_rodata2]
+          - [0x231cb0, rodata, game/album_edit_rodata1]
+          - [0x231d00, rodata, game/album_load]
+          - [0x231d70, rodata, game/g3dCore_rodata11]
+          - [0x231da0, rodata, game/album_load_rodata1]
+          - [0x231e30, rodata, game/g3dCore_rodata12]
+          - [0x231e40, rodata, game/album_load_rodata2]
+          - [0x231f00, rodata, game/effect_oth_rodata3]
+          - [0x231f08, rodata, game/effect_ene_rodata1]
+          - [0x231f10, rodata, game/effect_oth_rodata4]
+          - [0x231f18, rodata, game/effect_oth_rodata5]
+          - [0x231f20, rodata, game/effect_oth_rodata6]
+          - [0x231f28, rodata, game/effect_ene_rodata2]
+          - [0x231f80, rodata, game/album_save]
+          - [0x232180, rodata, game/album_view]
+          - [0x232290, rodata, game/autoload]
+          - [0x232388, rodata, game/bonus_shot]
+          - [0x2323d0, rodata, game/cam_level_up_point]
+          - [0x2323e0, rodata, game/menu_cam_edit_rodata1]
+          - [0x232400, rodata, game/cam_level_up_point_rodata1]
+          - [0x232460, rodata, game/fly_ctrl_rodata1]
+          - [0x2324a0, rodata, game/camera_power_up]
+          - [0x2324d0, rodata, game/chapter_sel]
+          - [0x2326f0, rodata, game/charBB]
+          - [0x232890, rodata, game/gra3dSGDData_rodata1]
+          - [0x233100, rodata, game/menu_cam_edit_rodata2]
+          - [0x233590, rodata, game/clearmenu]
+          - [0x2335c0, rodata, game/clearmenu_top]
+          - [0x2335f0, rodata, game/dmaVif1]
+          - [0x233600, rodata, game/door_point_dat_rodata1]
+          - [0x234158, rodata, game/draw_cmn_win]
+          - [0x234170, rodata, game/effect_rodata1]
+          - [0x234320, rodata, game/effect_butterfly_rodata1]
+          - [0x234390, rodata, game/effect_ene_rodata3]
+          - [0x2344d0, rodata, game/dp_bit_12]
+          - [0x234500, rodata, game/effect_ene_rodata4]
+          - [0x2346b0, rodata, game/effect_obj_rodata1]
+          - [0x234b50, rodata, game/effect_oth_rodata7]
+          - [0x234ec0, rodata, game/effect_torch_rodata1]
+          - [0x234f40, rodata, game/effect_oth_rodata8]
+          - [0x235060, rodata, game/effect_rain]
+          - [0x235be0, rodata, game/effect_scr_rodata2]
+          - [0x235e30, rodata, game/effect_sub_rodata1]
+          - [0x235f30, rodata, game/effect_torch_rodata2]
+          - [0x235fa0, rodata, game/ene_mot_ctrl_rodata1]
+          - [0x235fc0, rodata, game/enemy_rodata1]
+          - [0x236040, rodata, game/enemy_act_rodata1]
+          - [0x2360e0, rodata, game/ev_change]
+          - [0x236120, rodata, game/ev_disp_dat_rodata1]
+          - [0x236150, rodata, game/ev_exe]
+          - [0x236190, rodata, game/ev_macro_rodata2]
+          - [0x2361e0, rodata, game/dp_bit_12_rodata1]
+          - [0x2362e0, rodata, game/fade_rodata1]
+          - [0x236300, rodata, game/fene_entry]
+          - [0x237330, rodata, game/file_rodata1]
+          - [0x237350, rodata, game/finder_rodata1]
+          - [0x237368, rodata, game/finder_camera]
+          - [0x237370, rodata, game/fly_ctrl_rodata2]
+          - [0x2373a0, rodata, game/fod_rodata1]
+          - [0x2373e8, rodata, game/foot_se_rodata1]
+          - [0x237448, rodata, game/g2d_draw_rodata1]
+          - [0x237460, rodata, game/g3dCore_rodata13]
+          - [0x2374f0, rodata, game/g3dDma_rodata1]
+          - [0x237500, rodata, game/g3dGeom]
+          - [0x237510, rodata, game/g3dGsWrapper_rodata1]
+          - [0x2378a0, rodata, game/g3dLightEx]
+          - [0x2378b0, rodata, game/dp_bit_12_rodata2]
+          - [0x237970, rodata, game/g3dVif1]
+          - [0x237a40, rodata, game/gallery_rodata3]
+          - [0x237aa8, rodata, game/gallery_disp]
+          - [0x237b90, rodata, game/game_data_save_rodata1]
+          - [0x237dc0, rodata, game/game_result]
+          - [0x237df0, rodata, game/game_result_top]
+          - [0x237e78, rodata, game/gameover]
+          - [0x237ea0, rodata, game/gameover_menu]
+          - [0x237ec0, rodata, game/gameover_menu_load_rodata1]
+          - [0x238070, rodata, game/gameover_menu_top]
+          - [0x238090, rodata, game/ghost_seal_door_dat]
+          - [0x238100, rodata, game/gra3d_rodata1]
+          - [0x2382d0, rodata, game/gra3dConst_rodata1]
+          - [0x2387e0, rodata, game/gra3dMisc]
+          - [0x2387f0, rodata, game/gra3dSGD]
+          - [0x238990, rodata, game/gra3dSGDData_rodata2]
+          - [0x238a30, rodata, game/gra3dShadow_rodata1]
+          - [0x238a90, rodata, game/gra3dTRI2]
+          - [0x238b60, rodata, game/graphics]
+          - [0x2390d0, rodata, game/hina_pzl_rodata1]
+          - [0x2391c0, rodata, game/ingame_rodata1]
+          - [0x2391d0, rodata, game/ingame_effect_rodata1]
+          - [0x2391f0, rodata, game/item_rodata1]
+          - [0x239218, rodata, game/kai_pzl_rodata1]
+          - [0x239230, rodata, game/kaza2_pzl_rodata1]
+          - [0x239368, rodata, game/kaza_pzl_rodata1]
+          - [0x239490, rodata, game/loadgame_rodata1]
+          - [0x239640, rodata, game/loading]
+          - [0x2396c0, rodata, game/dp_bit_12_rodata3]
+          - [0x2396d0, rodata, game/map_camera]
+          - [0x239790, rodata, game/map_height_rodata1]
+          - [0x239798, rodata, game/map_hit_check]
+          - [0x2397a8, rodata, game/mc_check]
+          - [0x2397c8, rodata, game/mc_check_broken]
+          - [0x2397f0, rodata, game/mc_check_card]
+          - [0x239838, rodata, game/mc_check_dir]
+          - [0x2398a8, rodata, game/mc_close]
+          - [0x2398c8, rodata, game/mc_del_all_file]
+          - [0x2398f0, rodata, game/mc_del_dir]
+          - [0x239910, rodata, game/mc_del_file]
+          - [0x239970, rodata, game/mc_format]
+          - [0x2399b0, rodata, game/mc_icon_sys]
+          - [0x2399d0, rodata, game/mc_iconsys_dat]
+          - [0x239a80, rodata, game/mc_load]
+          - [0x239ab8, rodata, game/mc_make]
+          - [0x239b10, rodata, game/mc_make_all_file]
+          - [0x239bb8, rodata, game/mc_make_dir]
+          - [0x239c00, rodata, game/mc_make_file]
+          - [0x239c48, rodata, game/mc_open]
+          - [0x239c88, rodata, game/mc_read]
+          - [0x239cb0, rodata, game/mc_save]
+          - [0x239cf0, rodata, game/mc_set_data_rodata1]
+          - [0x239f90, rodata, game/mc_title_dat_rodata1]
+          - [0x23a3a8, rodata, game/mc_write]
+          - [0x23a3c8, rodata, game/mdlact]
+          - [0x23a3d8, rodata, game/menu_rodata1]
+          - [0x23a7d0, rodata, game/menu_cam_edit_rodata3]
+          - [0x23aa10, rodata, game/menu_cam_main]
+          - [0x23aa68, rodata, game/menu_cam_top_rodata1]
+          - [0x23ab98, rodata, game/menu_cmn_rodata1]
+          - [0x23abd8, rodata, game/menu_cmn_disp]
+          - [0x23ac40, rodata, game/menu_file_rodata1]
+          - [0x23ad20, rodata, game/menu_item_rodata1]
+          - [0x23aed0, rodata, game/menu_map]
+          - [0x23afb0, rodata, game/menu_memo_rodata1]
+          - [0x23b1a8, rodata, game/menu_photo]
+          - [0x23b480, rodata, game/menu_radio]
+          - [0x23b4d8, rodata, game/menu_soul]
+          - [0x23b510, rodata, game/menu_top]
+          - [0x23b710, rodata, game/message_rodata1]
+          - [0x23b840, rodata, game/kai_pzl_rodata2]
+          - [0x23b870, rodata, game/message_rodata2]
+          - [0x23ba08, rodata, game/mc_set_data_rodata2]
+          - [0x23ba10, rodata, game/message_rodata3]
+          - [0x23bc00, .rodata, game/mim_dat]
+          - [0x23bd38, rodata, game/mis_sel_disp_rodata1]
+          - [0x23bde8, rodata, game/mission_ctl]
+          - [0x23be18, rodata, game/mission_disp_rodata1]
+          - [0x23bf08, rodata, game/mission_pause]
+          - [0x23bf20, rodata, game/mission_sel_rodata1]
+          - [0x23bf60, rodata, game/motion_rodata1]
+          - [0x23c1f8, rodata, game/movie]
+          - [0x23c238, rodata, game/movie_room]
+          - [0x23c260, rodata, game/movie_room_menu_rodata1]
+          - [0x23c300, rodata, game/movie_title_dat_rodata1]
+          - [0x23c388, rodata, game/msg_col_tbl]
+          - [0x23c410, rodata, game/n_equip_tray_rodata1]
+          - [0x23c4b8, rodata, game/newgame]
+          - [0x23c4f0, rodata, game/option_disp]
+          - [0x23c640, rodata, game/hina_pzl_rodata2]
+          - [0x23c770, rodata, game/option_disp_rodata1]
+          - [0x23ca10, rodata, game/pad_rodata1]
+          - [0x23ca20, rodata, game/pause]
+          - [0x23ca40, rodata, game/photo_rodata1]
+          - [0x23cab8, rodata, game/menu_file_rodata2]
+          - [0x23cac0, rodata, game/photo_rodata2]
+          - [0x23cad0, rodata, game/menu_file_rodata3]
+          - [0x23cae0, rodata, game/photo_rodata3]
+          - [0x23cb00, rodata, game/photo_dat_rodata1]
+          - [0x23cb20, rodata, game/photo_make_rodata1]
+          - [0x23cba0, rodata, game/player_rodata1]
+          - [0x23cc28, rodata, game/message_rodata4]
+          - [0x23cc80, rodata, game/player_rodata2]
+          - [0x23cd78, rodata, game/mission_pause_rodata1]
+          - [0x23cda0, rodata, game/player_rodata3]
+          - [0x23cdd0, rodata, game/dp_bit_12_rodata4]
+          - [0x23ce00, rodata, game/puzzle]
+          - [0x23ceb8, rodata, game/puzzle_dat]
+          - [0x23cee8, rodata, game/puzzle_kaza_dat_rodata1]
+          - [0x23cf88, rodata, game/rank_time_dat]
+          - [0x23cfe0, rodata, game/roku_pzl_rodata1]
+          - [0x23d058, rodata, game/pause_rodata1]
+          - [0x23d070, rodata, game/roku_pzl_rodata2]
+          - [0x23d160, rodata, game/save_load_disp]
+          - [0x23d1d8, rodata, game/savepoint_disp]
+          - [0x23d2e0, rodata, game/savepoint_main]
+          - [0x23d2f8, rodata, game/savepoint_top]
+          - [0x23d330, rodata, game/scene_rodata1]
+          - [0x23d4a0, rodata, game/scene_effect]
+          - [0x23d560, rodata, game/setup]
+          - [0x23d578, rodata, game/setup_menu_rodata1]
+          - [0x23d6a8, rodata, game/sis_algo_rodata1]
+          - [0x23d6b0, rodata, game/dp_bit_12_rodata5]
+          - [0x23d6d0, rodata, game/sister_rodata1]
+          - [0x23d750, rodata, game/tim2]
+          - [0x23d7c0, rodata, game/sister_rodata2]
+          - [0x23d880, rodata, game/spirit_gage_rodata1]
+          - [0x23d8e0, rodata, game/system_rodata1]
+          - [0x23d930, rodata, game/system_data_save]
+          - [0x23db00, rodata, game/tim2_rodata1]
+          - [0x23dd60, rodata, game/title_disp]
+          - [0x23df00, rodata, game/title_menu]
+          - [0x23df40, rodata, game/zero2_anim2d]
+          - [0x23dfc0, rodata, game/zero2_util]
+          - [0x23dff0, rodata, game/snd_stream]
+          - [0x23e0b8, rodata, lib/eecdvd_1_rodata1]
+          - [0x23e288, rodata, lib/eecdvd_3]
+          - [0x23e2c8, rodata, game/libdma_rodata1]
+          - [0x23e340, rodata, game/devvu0]
+          - [0x23e358, rodata, game/thread_rodata1]
+          - [0x23e390, rodata, game/kprintf_rodata1]
+          - [0x23e4f0, rodata, game/filestub_rodata1]
+          - [0x23e568, rodata, game/eeloadfile_rodata1]
+          - [0x23e570, rodata, game/iopreset]
+          - [0x23e5a0, rodata, game/exit_rodata1]
+          - [0x23e5a8, rodata, game/tty]
+          - [0x23e618, rodata, game/tlbfunc_rodata1]
+          - [0x23e698, rodata, game/libpad_rodata1]
+          - [0x23e7f0, rodata, lib/libmc_rodata1]
+          - [0x23e878, rodata, game/graphdev_4]
+          - [0x23ea10, rodata, game/graphdev_5]
+          - [0x23eb30, rodata, game/graphdev_7]
+          - [0x23eb68, rodata, game/graphdev_11]
+          - [0x23ebb0, rodata, game/pack_rodata1]
+          - [0x23ebf0, rodata, game/mpeg_rodata1]
+          - [0x23ecf8, rodata, game/init]
+          - [0x23ee40, rodata, game/mpc_rodata1]
+          - [0x23f108, rodata, game/csc]
+          - [0x23f120, rodata, game/sdr_main_rodata1]
+          - [0x23f148, rodata, game/sdr_cb_rodata1]
+          - [0x23f170, rodata, lib/sf_atan]
+          - [0x23f1c4, rodata, lib/sf_cos]
+          - [0x23f1c8, rodata, lib/ef_acos]
+          - [0x23f200, rodata, lib/ef_atan2]
+          - [0x23f218, rodata, lib/ef_fmod]
+          - [0x23f228, rodata, lib/ef_log]
+          - [0x23f258, rodata, lib/ef_pow]
+          - [0x23f2e0, rodata, lib/ef_rem_pio2]
+          - [0x23f6a0, rodata, lib/ef_sqrt]
+          - [0x23f6a8, rodata, lib/kf_cos]
+          - [0x23f6c8, rodata, lib/kf_rem_pio2]
+          - [0x23f714, rodata, lib/kf_sin]
+          - [0x23f730, rodata, lib/kf_tan]
+          - [0x23f774, rodata, lib/sf_floor]
+          - [0x23f778, rodata, lib/sf_scalbn]
+          - [0x23f788, rodata, lib/libgcc2_1]
+          - [0x23f888, rodata, lib/libgcc2_2]
+          - [0x23f988, rodata, lib/libgcc2_3]
+          - [0x23fa88, rodata, lib/libgcc2_4]
+          - [0x23fb88, rodata, game/dp_bit_7]
+          - [0x23fba0, rodata, lib/frame_dwarf2_rodata1]
+          - [0x23fc70, rodata, game/dp_bit_12_rodata6]
+          - [0x23fd08, rodata, lib/tinfo2_rodata7]
+          - [0x23fda0, rodata, game/dp_bit_12_rodata7]
+          - [0x23fe48, rodata, lib/assert]
+          - [0x23fe78, rodata, lib/ctype_]
+          - [0x23ff90, rodata, lib/vfprintf]
+          - [0x240180, rodata, lib/vfprintf_1]
+          - [0x240390, rodata, lib/dtoa]
+          - [0x2403e8, rodata, lib/locale_rodata1]
+          - [0x240430, rodata, lib/mprec]
+          - [0x240528, rodata, lib/dtoa_rodata1]
+          - [0x240530, rodata, lib/mprec_rodata1]
+          - [0x240580, rodatabin, gcc_except_table]
+          - [0x240700, rodatabin, lit4]
+          - [0x241900, sdata, game/CBuff]
+          - [0x241934, sdata, game/ChrSort]
+          - [0x241960, sdata, game/FurnCtl]
+          - [0x2419b0, sdata, game/IngameScene_sdata1]
+          - [0x2419dc, sdata, game/MapAnim_sdata1]
+          - [0x241a08, sdata, game/MapDoor_sdata1]
+          - [0x241a68, sdata, game/MapDraw]
+          - [0x241a9c, sdata, game/MapFog_sdata1]
+          - [0x241ad8, sdata, game/MapHit_sdata1]
+          - [0x241b08, sdata, game/MapLight_sdata1]
+          - [0x241b50, sdata, game/MapLoad]
+          - [0x241b98, sdata, game/MapObj_sdata4]
+          - [0x241bd8, sdata, game/MapObjReg_sdata2]
+          - [0x241c10, sdata, game/MapPut]
+          - [0x241c38, sdata, game/MapSave_sdata2]
+          - [0x241c60, sdata, game/MapSky_sdata3]
+          - [0x241cac, sdata, game/MapSp_sdata2]
+          - [0x241cf4, sdata, game/MhCtl]
+          - [0x241d28, sdata, game/RegDat]
+          - [0x241d34, sdata, game/SingleLinkList]
+          - [0x241d5c, sdata, game/SpriteCmn_sdata1]
+          - [0x241d60, sdata, game/accessory_sdata2]
+          - [0x241da0, sdata, game/album_sdata1]
+          - [0x241de0, sdata, game/album_disp_sdata3]
+          - [0x241e20, sdata, game/album_edit_sdata2]
+          - [0x241e60, sdata, game/album_load_sdata3]
+          - [0x241e8c, sdata, game/album_save_sdata1]
+          - [0x241eb8, sdata, game/album_view_sdata1]
+          - [0x241ee4, sdata, game/autoload_sdata1]
+          - [0x241f10, sdata, game/bonus_shot_sdata1]
+          - [0x241f38, sdata, game/camera_film]
+          - [0x241f50, sdata, game/camera_power_up_sdata1]
+          - [0x241f78, sdata, game/center_circle_sdata1]
+          - [0x241fa4, sdata, game/center_cross]
+          - [0x241fd0, sdata, game/chapter_sel_sdata1]
+          - [0x24207c, sdata, game/charBB_sdata1]
+          - [0x2420a4, sdata, game/clear_flg_sdata1]
+          - [0x2420cc, sdata, game/clearmenu_sdata1]
+          - [0x2420f8, sdata, game/clearmenu_top_sdata1]
+          - [0x242128, sdata, game/compress_sdata1]
+          - [0x24212c, sdata, game/crystal_sdata1]
+          - [0x242154, sdata, game/damage_disp]
+          - [0x242180, sdata, game/door]
+          - [0x2421b0, sdata, game/draw_env]
+          - [0x2421c0, sdata, game/effect_sdata2]
+          - [0x242204, sdata, game/effect_butterfly_sdata2]
+          - [0x24222c, sdata, game/effect_ene_sdata5]
+          - [0x242278, sdata, game/effect_obj_sdata2]
+          - [0x2422c8, sdata, game/effect_oth_sdata9]
+          - [0x24231c, sdata, game/effect_pak]
+          - [0x242324, sdata, game/effect_rain_sdata1]
+          - [0x24234c, sdata, game/effect_rdr_sdata1]
+          - [0x242378, sdata, game/effect_scr_sdata3]
+          - [0x242428, sdata, game/effect_spr]
+          - [0x242430, sdata, game/effect_sub_sdata2]
+          - [0x242468, sdata, game/effect_torch_sdata3]
+          - [0x242490, sdata, game/ending]
+          - [0x2424b8, sdata, game/ene_life]
+          - [0x2424e0, sdata, game/enemy_sdata2]
+          - [0x242530, sdata, game/enemy_act_sdata2]
+          - [0x242570, sdata, game/enemy_dat_sdata1]
+          - [0x242574, sdata, game/ev_exe_sdata1]
+          - [0x24259c, sdata, game/ev_gaze]
+          - [0x2425c8, sdata, game/ev_macro_sdata3]
+          - [0x242604, sdata, game/ev_main_sdata1]
+          - [0x242630, sdata, game/ev_open_sdata1]
+          - [0x242660, sdata, game/ev_phase]
+          - [0x242688, sdata, game/ev_sis]
+          - [0x2426b0, sdata, game/ev_talk]
+          - [0x2426d8, sdata, game/event_camera]
+          - [0x242700, sdata, game/fene_entry_sdata1]
+          - [0x242748, sdata, game/filament]
+          - [0x242790, sdata, game/file_tex_dat]
+          - [0x242798, sdata, game/film_no]
+          - [0x2427c0, sdata, game/finder_sdata2]
+          - [0x2427fc, sdata, game/finder_camera_sdata1]
+          - [0x242828, sdata, game/fly_ctrl_sdata3]
+          - [0x242850, sdata, game/fod_sdata2]
+          - [0x242880, sdata, game/freq_camera_sdata1]
+          - [0x2428a8, sdata, game/g2d_draw_sdata2]
+          - [0x2428e0, sdata, game/g2d_main_sdata1]
+          - [0x242910, sdata, game/g3dBoundingVolume]
+          - [0x242938, sdata, game/g3dCamera]
+          - [0x242960, sdata, game/g3dCore_sdata14]
+          - [0x2429a0, sdata, game/g3dDma_sdata2]
+          - [0x2429a8, sdata, game/g3dGeom_sdata1]
+          - [0x2429d0, sdata, game/g3dGsWrapper_sdata2]
+          - [0x2429d4, sdata, game/g3dLight]
+          - [0x2429fc, sdata, game/g3dLightEx_sdata1]
+          - [0x242a30, sdata, game/g3dVu0Instance]
+          - [0x242a38, sdata, game/gallery_sdata4]
+          - [0x242a78, sdata, game/gallery_disp_sdata1]
+          - [0x242aa0, sdata, game/game_data_save_sdata2]
+          - [0x242adc, sdata, game/game_result_sdata1]
+          - [0x242b0c, sdata, game/game_result_top_sdata1]
+          - [0x242b34, sdata, game/gameover_sdata1]
+          - [0x242b5c, sdata, game/gameover_menu_sdata1]
+          - [0x242b60, sdata, game/gameover_menu_load_sdata2]
+          - [0x242b94, sdata, game/gameover_menu_top_sdata1]
+          - [0x242bc8, sdata, game/gra3d_sdata2]
+          - [0x242c14, sdata, game/gra3dBoundingBox]
+          - [0x242c3c, sdata, game/gra3dConst_sdata2]
+          - [0x242c8c, sdata, game/gra3dMisc_sdata1]
+          - [0x242cc0, sdata, game/gra3dSGD_sdata1]
+          - [0x242d18, sdata, game/gra3dSGDData_sdata3]
+          - [0x242d44, sdata, game/gra3dShadow_sdata2]
+          - [0x242d74, sdata, game/gra3dTRI2_sdata1]
+          - [0x242d9c, sdata, game/gra3dVu0]
+          - [0x242dc4, sdata, game/graphics_sdata1]
+          - [0x242dec, sdata, game/hina_pzl_sdata3]
+          - [0x242e14, sdata, game/hp_bar]
+          - [0x242e18, sdata, game/ingame_sdata2]
+          - [0x242e44, sdata, game/ingame_effect_sdata2]
+          - [0x242eb4, sdata, game/item_sdata2]
+          - [0x242ee0, sdata, game/kai_pzl_sdata3]
+          - [0x242f38, sdata, game/kaza2_pzl_sdata2]
+          - [0x242f60, sdata, game/kaza_pzl_sdata2]
+          - [0x242f88, sdata, game/level_gem]
+          - [0x242fb0, sdata, game/loadgame_sdata2]
+          - [0x242fe0, sdata, game/loading_sdata1]
+          - [0x242fe4, sdata, game/m_plyr_camera_sdata1]
+          - [0x243010, sdata, game/main]
+          - [0x24303c, sdata, game/man_data_sdata2]
+          - [0x243064, sdata, game/map_bgm_sdata1]
+          - [0x243068, sdata, game/map_camera_sdata1]
+          - [0x243094, sdata, game/map_height_sdata2]
+          - [0x2430bc, sdata, game/map_rectangle_sdata1]
+          - [0x2430cc, sdata, game/mc_icon]
+          - [0x2430d0, sdata, game/mc_set_data_sdata3]
+          - [0x243110, sdata, game/mc_title_dat_sdata2]
+          - [0x243138, sdata, game/mdlact_sdata1]
+          - [0x243168, sdata, game/mdldat_sdata1]
+          - [0x24400c, sdata, game/mdlwork]
+          - [0x244040, sdata, game/menu_sdata2]
+          - [0x24405c, sdata, game/menu_cam_edit_sdata4]
+          - [0x244088, sdata, game/menu_cam_main_sdata1]
+          - [0x2440d8, sdata, game/menu_cam_top_sdata2]
+          - [0x244100, sdata, game/menu_cmn_sdata2]
+          - [0x24412c, sdata, game/menu_cmn_disp_sdata1]
+          - [0x244158, sdata, game/menu_file_sdata4]
+          - [0x2441d0, sdata, game/menu_item_sdata2]
+          - [0x2441fc, sdata, game/menu_map_sdata1]
+          - [0x244230, sdata, game/menu_memo_sdata2]
+          - [0x24425c, sdata, game/menu_photo_sdata1]
+          - [0x244288, sdata, game/menu_radio_sdata1]
+          - [0x2442b8, sdata, game/menu_soul_sdata1]
+          - [0x2442e8, sdata, game/menu_top_sdata1]
+          - [0x244318, sdata, game/message_sdata5]
+          - [0x24436c, sdata, game/mime]
+          - [0x2443a0, sdata, game/mis_sel_disp_sdata2]
+          - [0x2443b8, sdata, game/mission_ctl_sdata1]
+          - [0x244408, sdata, game/mission_disp_sdata2]
+          - [0x244440, sdata, game/mission_pause_sdata2]
+          - [0x244470, sdata, game/mission_sel_sdata2]
+          - [0x2444c0, sdata, game/mmanage]
+          - [0x2444e8, sdata, game/motion_sdata2]
+          - [0x244524, sdata, game/movie_sdata1]
+          - [0x244550, sdata, game/movie_projecter_sdata1]
+          - [0x244580, sdata, game/movie_room_sdata1]
+          - [0x2445a8, sdata, game/movie_room_menu_sdata2]
+          - [0x2445d8, sdata, game/n_equip_tray_sdata2]
+          - [0x244628, sdata, game/n_plyr_camera]
+          - [0x244658, sdata, game/newgame_sdata1]
+          - [0x244688, sdata, game/option_sdata1]
+          - [0x2446c4, sdata, game/option_disp_sdata2]
+          - [0x2446ec, sdata, game/outgame]
+          - [0x244718, sdata, game/pad_sdata2]
+          - [0x244720, sdata, game/pause_sdata2]
+          - [0x244750, sdata, game/photo_sdata4]
+          - [0x244778, sdata, game/photo_charger]
+          - [0x2447a0, sdata, game/photo_dat_sdata2]
+          - [0x2447f0, sdata, game/photo_make_sdata2]
+          - [0x244828, sdata, game/player_sdata4]
+          - [0x2448d0, sdata, game/plyr_mdl_sdata1]
+          - [0x244908, sdata, game/plyr_room_info]
+          - [0x244930, sdata, game/puzzle_sdata1]
+          - [0x244960, sdata, game/puzzle_hina_dat_sdata1]
+          - [0x244968, sdata, game/roku_pzl_sdata3]
+          - [0x244990, sdata, game/save_data_sdata1]
+          - [0x2449c0, sdata, game/savepoint]
+          - [0x2449e8, sdata, game/savepoint_fade_in]
+          - [0x244a10, sdata, game/savepoint_fade_out]
+          - [0x244a14, sdata, game/savepoint_main_sdata1]
+          - [0x244a40, sdata, game/savepoint_top_sdata1]
+          - [0x244a70, sdata, game/scene_sdata2]
+          - [0x244b50, sdata, game/scene_dat_sdata1]
+          - [0x244b58, sdata, game/scene_effect_sdata1]
+          - [0x244b88, sdata, game/search_mark]
+          - [0x244bb0, sdata, game/setup_sdata1]
+          - [0x244bc0, sdata, game/setup_menu_sdata2]
+          - [0x244c00, sdata, game/sis_algo_sdata2]
+          - [0x244c28, sdata, game/sis_mdl_sdata1]
+          - [0x244c58, sdata, game/sister_sdata3]
+          - [0x244d00, sdata, game/soul_list]
+          - [0x244d28, sdata, game/sp_chance]
+          - [0x244d50, sdata, game/spirit_gage_sdata2]
+          - [0x244d78, sdata, game/spr_stack]
+          - [0x244da8, sdata, game/subtitle_sdata1]
+          - [0x244dd0, sdata, game/system_sdata2]
+          - [0x244e08, sdata, game/system_data_save_sdata1]
+          - [0x244e40, sdata, game/tim2_sdata2]
+          - [0x244e50, sdata, game/title]
+          - [0x244e88, sdata, game/title_album]
+          - [0x244eb0, sdata, game/title_menu_sdata1]
+          - [0x244ed8, sdata, game/title_movie]
+          - [0x244f00, sdata, game/title_top]
+          - [0x244f28, sdata, game/unit_ctl]
+          - [0x244f50, sdata, game/zero2_util_sdata1]
+          - [0x244f78, sdata, game/cmp_eeiop]
+          - [0x244f80, sdata, game/spu_voice]
+          - [0x244f88, sdata, game/encodes_sdata1]
+          - [0x244f8c, sdata, game/ev_macro_sdata4]
+          - { start: 0x244f90, type: sbss, vram: 0x344000, name: game/CBuff_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344008, name: game/ChrSort_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344010, name: game/MapHit_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344014, name: game/MapPut_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x34401c, name: game/MapSave_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344020, name: game/MhCtl_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344028, name: game/album_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344030, name: game/album_edit_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344038, name: game/album_load_sbss4 }
+          - { start: 0x244f90, type: sbss, vram: 0x344040, name: game/album_save_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344050, name: game/album_view_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344060, name: game/autoload_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344068, name: game/chapter_sel_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344070, name: game/clearmenu_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344078, name: game/clearmenu_top_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344084, name: game/compress_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x3440a0, name: game/dmaVif1_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x3440cc, name: game/door_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x3440d0, name: game/draw_env_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x3440d8, name: game/effect_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x3440e0, name: game/effect_ene_sbss6 }
+          - { start: 0x244f90, type: sbss, vram: 0x3440e4, name: game/effect_obj_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x3440e8, name: game/effect_oth_sbss10 }
+          - { start: 0x244f90, type: sbss, vram: 0x344110, name: game/effect_scr_sbss4 }
+          - { start: 0x244f90, type: sbss, vram: 0x344114, name: game/effect_sub_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344120, name: game/enemy_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x34413c, name: game/enemy_act_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344148, name: game/ev_disp }
+          - { start: 0x244f90, type: sbss, vram: 0x344158, name: game/ev_macro_sbss5 }
+          - { start: 0x244f90, type: sbss, vram: 0x344178, name: game/ev_open_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x34417c, name: game/ev_se }
+          - { start: 0x244f90, type: sbss, vram: 0x344180, name: game/event_camera_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344188, name: game/finder_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x34418c, name: game/g3dDma_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344190, name: game/game_data_save_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344198, name: game/game_result_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x3441a0, name: game/gameover_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x3441a8, name: game/gameover_menu_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x3441b0, name: game/gameover_menu_load_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x3441c0, name: game/gameover_menu_top_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x3441d0, name: game/gra3d_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x3441e0, name: game/gra3dSGD_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x3441fc, name: game/gra3dShadow_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344210, name: game/hina_pzl_sbss4 }
+          - { start: 0x244f90, type: sbss, vram: 0x344218, name: game/ingame_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344230, name: game/ingame_effect_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344240, name: game/kai_pzl_sbss4 }
+          - { start: 0x244f90, type: sbss, vram: 0x344250, name: game/level_gem_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344258, name: game/loading_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344260, name: game/logo_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344268, name: game/main_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344270, name: game/map_bgm_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344280, name: game/map_height_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344288, name: game/map_reverb_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344290, name: game/mc_check_card_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344298, name: game/mc_close_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x3442a0, name: game/menu_cam_edit_sbss5 }
+          - { start: 0x244f90, type: sbss, vram: 0x3442b8, name: game/menu_cam_main_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x3442c0, name: game/menu_cam_top_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x3442d0, name: game/menu_file_sbss5 }
+          - { start: 0x244f90, type: sbss, vram: 0x3442d8, name: game/menu_item_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x3442e0, name: game/menu_memo_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x3442e8, name: game/menu_photo_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x3442f0, name: game/message_sbss6 }
+          - { start: 0x244f90, type: sbss, vram: 0x344308, name: game/mission_ctl_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344310, name: game/mission_pause_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344318, name: game/mission_sel_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344324, name: game/morph_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344328, name: game/movie_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344330, name: game/movie_projecter_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344340, name: game/movie_room_menu_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344350, name: game/movie_title }
+          - { start: 0x244f90, type: sbss, vram: 0x344354, name: game/n_plyr_camera_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344358, name: game/newgame_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344360, name: game/pad_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344368, name: game/pause_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x34436c, name: game/photo_sbss5 }
+          - { start: 0x244f90, type: sbss, vram: 0x344394, name: game/photo_dat_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x34439c, name: game/play_data }
+          - { start: 0x244f90, type: sbss, vram: 0x3443a0, name: game/player_sbss5 }
+          - { start: 0x244f90, type: sbss, vram: 0x3443c4, name: game/plyr_mdl_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x3443e0, name: game/puzzle_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x3443f0, name: game/savepoint_fade_in_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x3443f8, name: game/savepoint_main_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344400, name: game/savepoint_top_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x34440c, name: game/scene_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344410, name: game/scene_effect_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344428, name: game/setup_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344434, name: game/sis_mdl_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344450, name: game/sister_sbss4 }
+          - { start: 0x244f90, type: sbss, vram: 0x344458, name: game/system_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x344460, name: game/system_data_save_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344470, name: game/title_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344480, name: game/title_menu_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x344488, name: game/title_movie_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344490, name: game/vib_manage }
+          - { start: 0x244f90, type: sbss, vram: 0x34449c, name: game/fileload }
+          - { start: 0x244f90, type: sbss, vram: 0x3444b4, name: game/ee_iop }
+          - { start: 0x244f90, type: sbss, vram: 0x3444c0, name: game/ee_iop_q }
+          - { start: 0x244f90, type: sbss, vram: 0x3444c8, name: game/stream_auto }
+          - { start: 0x244f90, type: sbss, vram: 0x3444dc, name: game/snd_bank }
+          - { start: 0x244f90, type: sbss, vram: 0x3444f0, name: game/snd_3d_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344500, name: game/cddat }
+          - { start: 0x244f90, type: sbss, vram: 0x344518, name: game/snd_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344528, name: game/cmp_eeiop_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344538, name: game/snd_util }
+          - { start: 0x244f90, type: sbss, vram: 0x344540, name: game/file_stream }
+          - { start: 0x244f90, type: sbss, vram: 0x344544, name: game/spu_mem }
+          - { start: 0x244f90, type: sbss, vram: 0x344548, name: game/snd_stream_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x344554, name: game/my_strfile }
+          - { start: 0x244f90, type: sbss, vram: 0x344558, name: game/playpss }
+          - { start: 0x244f90, type: sbss, vram: 0x344590, name: game/audiodec }
+          - { start: 0x244f90, type: sbss, vram: 0x344598, name: game/ev_macro_sbss6 }
+          - { start: 0x244f90, type: sbss, vram: 0x3445a8, name: game/fene_entry_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x3445b0, name: game/g3dRenderTarget_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x3445c0, name: game/g3dTexture_sbss1 }
+          - { start: 0x244f90, type: sbss, vram: 0x3445c8, name: game/man_data_sbss3 }
+          - { start: 0x244f90, type: sbss, vram: 0x3445d0, name: lib/tinfo_sbss5 }
+          - { start: 0x244f90, type: sbss, vram: 0x3445d8, name: lib/exception_sbss2 }
+          - { start: 0x244f90, type: sbss, vram: 0x3445e0, name: lib/sbrkr }
+          - { start: 0x244f90, type: bss, vram: 0x344600, name: lib/crt0 }
+          - { start: 0x244f90, type: bss, vram: 0x344748, name: game/ChrSort_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x344a48, name: game/FurnCtl_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x3456a0, name: game/MapAnim_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x34bfb0, name: game/MapDoor_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x34d490, name: game/MapDraw_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x34fbd0, name: game/MapFog_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x34fbe0, name: game/MapHit_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x34ff10, name: game/MapLBuff }
+          - { start: 0x244f90, type: bss, vram: 0x353090, name: game/MapLight_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x356b90, name: game/MapLoad_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x359390, name: game/MapObj_bss5 }
+          - { start: 0x244f90, type: bss, vram: 0x35a730, name: game/MapObjReg_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x35e930, name: game/MapPut_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x369d40, name: game/MapSave_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x36dc60, name: game/MapSky_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x36fde0, name: game/MapSp_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x370a70, name: game/RegDat_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x370f10, name: game/accessory_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x3711c0, name: game/album_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x3711d0, name: game/album_edit_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x3711f0, name: game/album_load_bss5 }
+          - { start: 0x244f90, type: bss, vram: 0x371200, name: game/album_mem }
+          - { start: 0x244f90, type: bss, vram: 0x371210, name: game/album_view_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x371220, name: game/clearmenu_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x371230, name: game/compress_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x372140, name: game/crystal_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x372168, name: game/door_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x372238, name: game/draw_env_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x372298, name: game/effect_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x372450, name: game/effect_ene_bss7 }
+          - { start: 0x244f90, type: bss, vram: 0x37e460, name: game/effect_obj_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x38c730, name: game/effect_oth_bss11 }
+          - { start: 0x244f90, type: bss, vram: 0x3b5790, name: game/effect_pak_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x3bd790, name: game/effect_rain_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x3bd8d0, name: game/effect_scr_bss5 }
+          - { start: 0x244f90, type: bss, vram: 0x3c74b0, name: game/effect_spr_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x3c74e0, name: game/effect_sub_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x3c7700, name: game/ene_mot_ctrl_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x3c7730, name: game/enemy_act_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x3c7c18, name: game/enemy_dat_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x3c7e20, name: game/ev_change_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x3c7f88, name: game/ev_disp_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x3c7fd0, name: game/ev_ene }
+          - { start: 0x244f90, type: bss, vram: 0x3c8830, name: game/ev_exe_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x3c9190, name: game/ev_macro_bss7 }
+          - { start: 0x244f90, type: bss, vram: 0x3c9410, name: game/ev_open_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x3ca3b0, name: game/ev_se_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x3ca900, name: game/ev_sis_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x3ca910, name: game/ev_talk_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x3cad60, name: game/ev_timer }
+          - { start: 0x244f90, type: bss, vram: 0x3caf50, name: game/event_camera_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x3cafc0, name: game/file_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x3cb060, name: game/fly_ctrl_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x3fdf60, name: game/fod_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x3fe350, name: game/foot_se_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x3fe380, name: game/freq_camera_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x3fe398, name: game/g3dVif1_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x3fe3f0, name: game/game_data_save_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x3fe400, name: game/game_result_top_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x3fe438, name: game/gameover_menu_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x3fe448, name: game/ghost_seal_door }
+          - { start: 0x244f90, type: bss, vram: 0x3fe458, name: game/gphase_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x3fe4a0, name: game/gra3d_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x402910, name: game/gra3dMisc_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x402980, name: game/gra3dSGD_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x4029b0, name: game/gra3dShadow_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x402ca0, name: game/hina_pzl_bss5 }
+          - { start: 0x244f90, type: bss, vram: 0x402d10, name: game/ingame_effect_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x402e20, name: game/kai_pzl_bss5 }
+          - { start: 0x244f90, type: bss, vram: 0x402e38, name: game/kaza2_pzl_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x402e80, name: game/kaza_pzl_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x402ec8, name: game/loadgame_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x402ed8, name: game/logo_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x402ee8, name: game/map_bgm_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x4032b0, name: game/map_camera_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x4033a8, name: game/mc_check_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x4033f0, name: game/mc_check_card_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x403440, name: game/mc_check_dir_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403980, name: game/mc_del_all_file_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403998, name: game/mc_del_dir_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x4039a8, name: game/mc_del_file_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x4039f0, name: game/mc_format_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403a00, name: game/mc_icon_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403a18, name: game/mc_icon_sys_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403df0, name: game/mc_load_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403e40, name: game/mc_make_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403e58, name: game/mc_make_all_file_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403e78, name: game/mc_make_dir_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403ea0, name: game/mc_make_file_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403ef0, name: game/mc_open_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403f08, name: game/mc_read_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403f20, name: game/mc_save_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403f70, name: game/mc_set_data_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x403ff8, name: game/mc_write_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x404010, name: game/mem_util }
+          - { start: 0x244f90, type: bss, vram: 0x404028, name: game/memo }
+          - { start: 0x244f90, type: bss, vram: 0x4040c8, name: game/menu_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x4040e0, name: game/menu_cam_edit_bss6 }
+          - { start: 0x244f90, type: bss, vram: 0x404120, name: game/menu_cmn_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x404130, name: game/menu_file_bss6 }
+          - { start: 0x244f90, type: bss, vram: 0x404688, name: game/menu_item_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x404868, name: game/menu_map_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x404898, name: game/menu_memo_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x404948, name: game/menu_photo_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x404958, name: game/menu_radio_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x404ac0, name: game/menu_soul_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x405078, name: game/menu_top_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x405098, name: game/message_bss7 }
+          - { start: 0x244f90, type: bss, vram: 0x4050e8, name: game/mission_sel_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x405298, name: game/morph_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x405bc0, name: game/motion_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x408500, name: game/movie_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x408d40, name: game/ol_load_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x408d58, name: game/pad_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x408d70, name: game/photo_bss6 }
+          - { start: 0x244f90, type: bss, vram: 0x408da0, name: game/photo_dat_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x408e30, name: game/play_data_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x408e50, name: game/plyr_mdl_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x408f50, name: game/plyr_room_info_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x409040, name: game/puzzle_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x409058, name: game/roku_pzl_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x4090b0, name: game/savepoint_main_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x4090c0, name: game/scene_effect_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x409120, name: game/setup_menu_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x409140, name: game/sis_mdl_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x4091e0, name: game/soul_list_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x409768, name: game/system_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x409780, name: game/title_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x4097c0, name: game/fileload_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x40a8a8, name: game/snd_buffer }
+          - { start: 0x244f90, type: bss, vram: 0x40b280, name: game/ee_iop_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x40b840, name: game/ee_iop_q_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x40bc70, name: game/stream_auto_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x40bd30, name: game/snd_3d_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x40c320, name: game/cddat_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x40c3f8, name: game/snd_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x40c410, name: game/cmp_eeiop_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x40c500, name: game/file_stream_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x40c5a8, name: game/spu_mem_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x40ca80, name: game/snd_stream_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x40dc00, name: game/playpss_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x40dcc0, name: lib/eecdvd_1_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x40df58, name: game/libdma_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x40df70, name: game/thread_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x40e780, name: game/kprintf_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x40e800, name: game/sifcmd_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x40eb00, name: game/sifrpc_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x410340, name: game/filestub_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x411b80, name: game/iopheap_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x411d40, name: game/eeloadfile_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x411f80, name: game/iopreset_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x412000, name: game/timer_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x414000, name: game/timeralarm }
+          - { start: 0x244f90, type: bss, vram: 0x414408, name: game/iopnotify_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x414608, name: game/deci2 }
+          - { start: 0x244f90, type: bss, vram: 0x414640, name: game/tty_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x415a00, name: game/tlbtrap }
+          - { start: 0x244f90, type: bss, vram: 0x415c40, name: game/libpad_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x415f00, name: lib/libmc_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x417500, name: game/mpc_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x417700, name: game/sdr_main_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x4177c0, name: game/sdr_cb_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x418860, name: lib/libgcc2_9_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x418880, name: lib/libgcc2_10_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x4189f4, name: lib/frame_dwarf2_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x418a00, name: game/ev_macro_bss8 }
+          - { start: 0x244f90, type: bss, vram: 0x418a10, name: game/g3dRenderTarget_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x418a50, name: game/g3dTexture_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x418a60, name: game/plyr_mdl_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x418a70, name: game/sis_mdl_bss4 }
+          - { start: 0x244f90, type: bss, vram: 0x418a80, name: lib/libgcc2_10_bss2 }
+          - { start: 0x244f90, type: bss, vram: 0x418e80, name: lib/tinfo_bss6 }
+          - { start: 0x244f90, type: bss, vram: 0x418ed0, name: lib/exception_bss3 }
+          - { start: 0x244f90, type: bss, vram: 0x418ee0, name: lib/tinfo2_bss8 }
     - [0x244f90, databin, debug_and_symbols]
     - [0x48108f]

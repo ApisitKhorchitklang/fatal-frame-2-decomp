@@ -8,7 +8,8 @@ No game files are in this repository. You need your own copy of the game.
 
 - The executable is split into 491 source files and 7,805 functions, named from the game's own debug info (`.mdebug`).
 - The build reassembles everything from disassembly and matches the original executable byte for byte.
-- Decompiled to C so far: 21 files in `src/game` (74 functions). The full build with them matches the original.
+- Code and data are split per object file. The objects come from `.mdebug` (a `.c` file plus the headers compiled into it), and data ownership comes from its statics and globals, plus code references for unnamed read-only data.
+- Decompiled to C so far: 22 files in `src/game` (75 functions). The full build with them matches the original.
 - Compiler: Sony's ee-gcc 2.96, with the game's `.c` files compiled as C++ (`-x c++ -O2 -G8`), assembled with its own `ee-as`.
 
 ## Build (Linux)
@@ -27,6 +28,8 @@ No game files are in this repository. You need your own copy of the game.
 2. `tools/dev/check.sh game/<Name>` compares it with the original quickly. Differences in relocation values and a trailing `nop` are expected.
 3. `tools/dev/try_variants.py game/<Name> <function> <file>` tries several versions of one function (separated by `----` lines) and keeps the closest.
 4. Re-run steps 5 to 7 of the build. The file counts as done only when `tools/build.py` prints `OK`.
+
+A C file always provides its own `.rodata` (strings, jump tables). If it also defines its data, say so near the top with `/* owns: data sdata sbss bss */` (only the sections it defines), as `src/game/mim_dat.c` does.
 
 Notes: the game's `.c` files are C++, so functions get C++ names unless they are inside `extern "C"`. A call at the end of a function becomes a tail call only when its value is returned.
 

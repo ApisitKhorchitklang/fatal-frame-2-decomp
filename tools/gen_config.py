@@ -4,6 +4,7 @@ ELF's own symbol table and .mdebug debug info. Run: gen_config.py SLUS_207.66"""
 import struct, sys, os, re
 sys.path.insert(0, os.path.dirname(__file__))
 from mdebug import load
+import data_split
 
 TEXT_OFF, TEXT_VRAM = 0x1000, 0x100000
 off2vram = lambda o: o - TEXT_OFF + TEXT_VRAM
@@ -17,16 +18,10 @@ def clean(name):
 def main(elf, outdir):
     H, fds = load(elf)
     data = open(elf, 'rb').read()
-    # files with code in .text, ordered by address
+    # Each object file shows up in .mdebug as a run of file descriptors that
+    # share rfdBase: the .c file first, then headers with code or data in it.
     procs = {}
-    files = []
     for fd in fds:
-        fp = [(s[3], s[4], s[0]) for s in fd['syms'] if s[0] in (6, 14)]
-        sizes = {}
-        for i, s in enumerate(fd['syms']):
-            if s[0] == 8 and s[2] != 0 and i > 0:
-                pass
-        # stEnd entries following a proc carry its size in value
         syms = fd['syms']
         for i, s in enumerate(syms):
             if s[0] in (6, 14):
@@ -34,27 +29,87 @@ def main(elf, outdir):
                     if t[0] == 8 and t[4] == s[4]:
                         procs[s[3]] = (s[4], t[3], s[0] == 14)
                         break
-        if fp and 0x100000 <= min(p[0] for p in fp) < 0x2618d0:
-            files.append((min(p[0] for p in fp), fd['name']))
-    files.sort()
+    objs = {}
+    for i, fd in enumerate(fds):
+        objs.setdefault(fd['rfdBase'], []).append(i)
+    obj_of = {}
+    obj_list = []
+    for key in sorted(objs):
+        members = objs[key]
+        prim = next((i for i in members if re.search(r'\.(c|cc|cpp|s|S)$', fds[i]['name'])), members[0])
+        for i in members:
+            obj_of[i] = len(obj_list)
+        text = [s[3] for i in members for s in fds[i]['syms'] if s[0] in (6, 14) and 0x100000 <= s[3] < 0x2618d0]
+        obj_list.append({'fd': prim, 'name': fds[prim]['name'], 'text': min(text) if text else None})
     seen = {}
-    subs = []
-    for vram, name in files:
-        if subs and subs[-1][0] == vram:
-            continue
-        n = clean(name)
+    for o in obj_list:
+        n = clean(o['name'])
         if n in seen:
             seen[n] += 1; n = f"{n}_{seen[n]}"
         else:
             seen[n] = 0
-        sub = 'lib' if name.startswith(('/usr/local/sce', '../')) else 'game'
-        subs.append((vram, f"{sub}/{n}"))
+        sub = 'lib' if o['name'].startswith(('/usr/local/sce', '../')) else 'game'
+        o['path'] = f"{sub}/{n}"
+    subs = sorted((o['text'], o['path']) for o in obj_list if o['text'] is not None)
     subs[0] = (0x100000, subs[0][1])  # crt0 starts at the top of .text
-    lines = []
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+    lines = []
     for vram, path in subs:
         kind = 'c' if os.path.exists(os.path.join(root, 'src', path + '.c')) else 'asm'
         lines.append(f"          - [0x{vram2off(vram):x}, {kind}, {path}]")
+    lines.append("          - [0x1628d0, bin, vutext]")
+    lines.append("          - [0x16c330, bin, ctors_dtors_reginfo]")
+    # data, split per object
+    text_ranges = []
+    for j, (vram, path) in enumerate(subs):
+        o = next(o for o in obj_list if o['path'] == path)
+        text_ranges.append((vram, subs[j + 1][0] if j + 1 < len(subs) else 0x2618d0, o['fd']))
+    regions = data_split.split(H, fds, data, text_ranges)
+    used = {}
+    # A decompiled C file always supplies its own .rodata (strings, jump
+    # tables). It supplies other sections when it says so on a line like
+    #   /* owns: data sdata sbss bss */
+    owns = {}
+    for o in obj_list:
+        src = os.path.join(root, 'src', o['path'] + '.c')
+        if os.path.exists(src):
+            m = re.search(r'owns:([a-z ]+)\*/', open(src).read())
+            owns[o['path']] = {'rodata'} | set(m.group(1).split() if m else [])
+
+    def emit(sec, kind):
+        out = []
+        start, _ = data_split.SECTIONS[sec]
+        last = None
+        for a, fdi in regions[sec]:
+            o = obj_list[obj_of[fdi]]
+            if last is o['path']:
+                continue
+            if not out:
+                a = start
+            out.append((a, o['path']))
+            last = o['path']
+        # drop empty parts (two owners starting at the same address)
+        out = [p for k, p in enumerate(out) if k + 1 == len(out) or out[k + 1][0] != p[0]]
+        for a, path in out:
+            n = used.get(path, 0)
+            used[path] = n + 1
+            name = path if n == 0 else f"{path}_{sec}{n}"
+            single = sum(1 for _, p2 in out if p2 == path) == 1
+            k = kind
+            if sec in owns.get(path, ()) and single:
+                k, name = '.' + kind, path
+            if sec in ('sbss', 'bss'):
+                lines.append(f"          - {{ start: 0x244f90, type: {k}, vram: 0x{a:x}, name: {name} }}")
+            else:
+                lines.append(f"          - [0x{vram2off(a):x}, {k}, {name}]")
+    emit('data', 'data')
+    lines.append("          - [0x20d010, bin, eh_frame]")
+    emit('rodata', 'rodata')
+    lines.append("          - [0x240580, rodatabin, gcc_except_table]")
+    lines.append("          - [0x240700, rodatabin, lit4]")
+    emit('sdata', 'sdata')
+    emit('sbss', 'sbss')
+    emit('bss', 'bss')
     yaml = f"""name: Fatal Frame II (US)
 sha1: {__import__('hashlib').sha1(data).hexdigest()}
 options:
@@ -86,7 +141,7 @@ options:
     ld_align_section_vram_end: False
     ld_align_segment_vram_end: False
     use_legacy_include_asm: False
-    section_order: [".text", ".data", ".rodata", ".bss"]
+    section_order: [".text", ".data", ".rodata", ".sdata", ".sbss", ".bss"]
 segments:
     - [0x0, databin, elf_header]
     - name: main
@@ -97,15 +152,6 @@ segments:
       align: 1
       subsegments:
 {chr(10).join(lines)}
-          - [0x1628d0, bin, vutext]
-          - [0x16c330, bin, ctors_dtors_reginfo]
-          - [0x16c400, data, data]
-          - [0x20d010, bin, eh_frame]
-          - [0x231500, data, rodata]
-          - [0x240580, bin, gcc_except_table]
-          - [0x240700, bin, lit4]
-          - [0x241900, data, sdata]
-          - {{ start: 0x244f90, type: bss, vram: 0x344000, name: bss }}
     - [0x244f90, databin, debug_and_symbols]
     - [0x{len(data):x}]
 """
@@ -150,7 +196,7 @@ segments:
         names.add(nm); addrs.add(val)
         out.append(f"{nm} = 0x{val:X}; " + (f" // size:0x{size:X}" if size else ""))
     open(os.path.join(outdir, 'symbol_addrs.txt'), 'w').write("\n".join(out) + "\n")
-    print(len(subs), 'text files,', len(out), 'symbols')
+    print(len(subs), 'text files,', len(lines) - len(subs), 'data parts,', len(out), 'symbols')
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])

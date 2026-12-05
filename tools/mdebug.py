@@ -25,4 +25,10 @@ def load(path):
             syms.append((st,sc,idx,val,nm))
         fd['syms']=syms
         fds.append(fd)
+    exts=[]
+    for i in range(H['iextMax']):
+        flags,ifd,iss,val,bits=struct.unpack_from('<HhiiI',d,H['cbExtOffset']+i*16)
+        st=bits&0x3f; sc=(bits>>6)&0x1f
+        exts.append((ifd,st,sc,val,s(H['cbSsExtOffset']+iss)))
+    H['exts']=exts
     return H,fds

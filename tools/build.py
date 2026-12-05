@@ -44,8 +44,27 @@ def patch_ld():
     t = t.replace('.main_bss (NOLOAD) :', '.main_bss 0x344000 (NOLOAD) :')
     LD.write_text(t)
 
+def align_data_asm():
+    # gcc aligns each object's .data/.sdata to 8 and .rodata to 16. The split
+    # data files carry no alignment of their own, so after a C object that ends
+    # short of the boundary the next part would start too early.
+    for f in (ROOT / 'asm/us/data').rglob('*.s'):
+        t = f.read_text()
+        if '.align' in t.split('glabel', 1)[0]:
+            continue
+        m = re.search(r'/\* [0-9A-F]+ ([0-9A-F]{8}) ', t)
+        sec = re.search(r'\.section (\.\w+)[^\n]*', t)
+        if not m or not sec:
+            continue
+        vram = int(m.group(1), 16)
+        n = 4 if sec.group(1) == '.rodata' else 3
+        if vram % (1 << n) == 0:
+            t = t.replace(sec.group(0), sec.group(0) + f'\n.align {n}', 1)
+            f.write_text(t)
+
 def main():
     patch_ld()
+    align_data_asm()
     objs = objs_from_ld()
     with ThreadPoolExecutor(os.cpu_count()) as ex:
         errs = [e for e in ex.map(build_obj, objs) if e]
