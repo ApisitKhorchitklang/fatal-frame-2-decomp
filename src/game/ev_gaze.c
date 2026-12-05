@@ -1,4 +1,5 @@
 #include "zero2.h"
+/* lit4: D_00340104 D_00340108 D_0034010C */
 
 struct LOOK_AT_PARAM
 {
@@ -36,9 +37,6 @@ class CEventSisterGazeWrk : public CEventGazeWrk
 };
 
 /* float constants from the shared literal pool */
-extern float D_00340104;
-extern float D_00340108;
-extern float D_0034010C;
 extern float D_003415C4[];
 
 extern "C" void sceVu0CopyVector(float *dst, float *src);
@@ -75,9 +73,9 @@ void CEventSisterGazeWrk::Work(void)
         {
             GetObjectPos(pos, obj_type, obj_id);
         }
-        param.x = D_00340104;
-        param.y = D_00340108;
-        param.z = D_0034010C;
+        param.x = 0.19999998807907104f;
+        param.y = 0.09999999403953552f;
+        param.z = 0.04999999701976776f;
         sceVu0CopyVector(param.pos, pos);
         SisNeckRegisterTarget(&param, LOOK_TARGET_PRIORITY_MAYU_2, D_003415C4[0]);
     }
