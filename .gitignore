@@ -1,0 +1,9 @@
+# Game files and everything generated from them stay out of the repo
+SLUS_207.66
+iso/
+asm/
+assets/
+build/
+config/us/undefined_*_auto.txt
+tools/cc/
+__pycache__/

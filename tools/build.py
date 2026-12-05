@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Assemble, link and checksum the US build. Run from the repo root."""
+import subprocess, sys, os, hashlib, re
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+CROSS = os.environ.get('CROSS', 'mips-ps2-decompals-')
+ROOT = Path(__file__).resolve().parent.parent
+BUILD = ROOT / 'build/us'
+LD = BUILD / 'SLUS_207.66.ld'
+
+def objs_from_ld():
+    return re.findall(r'(build/us/\S+\.o)', LD.read_text())
+
+def build_obj(o):
+    o = ROOT / o
+    rel = o.relative_to(BUILD)
+    src = ROOT / str(rel)[:-2]  # e.g. asm/us/game/CBuff.s
+    o.parent.mkdir(parents=True, exist_ok=True)
+    if src.suffix == '.bin':
+        wrap = o.with_suffix('.s')
+        wrap.write_text(f'.section .data\n.incbin "{src}"\n')
+        src = wrap
+    cmd = [CROSS + 'as', '-no-pad-sections', '-EL', '-march=5900', '-mabi=eabi', '-I', str(ROOT / 'include'), '-o', str(o), str(src)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode:
+        return f"{src}: {r.stderr[:2000]}"
+
+def patch_ld():
+    # .bss starts at its own page-aligned address, not straight after .sdata
+    t = LD.read_text()
+    t = t.replace('.main_bss (NOLOAD) :', '.main_bss 0x344000 (NOLOAD) :')
+    LD.write_text(t)
+
+def main():
+    patch_ld()
+    objs = objs_from_ld()
+    with ThreadPoolExecutor(os.cpu_count()) as ex:
+        errs = [e for e in ex.map(build_obj, objs) if e]
+    if errs:
+        print('\n'.join(errs[:10])); sys.exit(1)
+    elf = BUILD / 'SLUS_207.66.elf'
+    t = ['-T', str(ROOT / 'config/us/undefined_syms_auto.txt')] if (ROOT / 'config/us/undefined_syms_auto.txt').exists() else []
+    r = subprocess.run([CROSS + 'ld', '--no-warn-rwx-segments', '-EL', *t, '-Map', str(BUILD / 'SLUS_207.66.map'), '-T', str(LD), '-o', str(elf)], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        print(r.stderr[:4000]); sys.exit(1)
+    out = BUILD / 'SLUS_207.66'
+    subprocess.run([CROSS + 'objcopy', '-O', 'binary', str(elf), str(out)], check=True)
+    want = (ROOT / 'SLUS_207.66').read_bytes()
+    got = out.read_bytes()
+    if hashlib.sha1(got).digest() == hashlib.sha1(want).digest():
+        print('OK: build/us/SLUS_207.66 matches the original byte for byte'); return
+    n = min(len(got), len(want))
+    first = next((i for i in range(n) if got[i] != want[i]), n)
+    print(f'MISMATCH: sizes {len(got):#x} vs {len(want):#x}, first difference at {first:#x}'); sys.exit(1)
+
+if __name__ == '__main__':
+    main()

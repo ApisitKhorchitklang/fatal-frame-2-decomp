@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Generate the splat config and symbol list for Fatal Frame II (US) from the
+ELF's own symbol table and .mdebug debug info. Run: gen_config.py SLUS_207.66"""
+import struct, sys, os, re
+sys.path.insert(0, os.path.dirname(__file__))
+from mdebug import load
+
+TEXT_OFF, TEXT_VRAM = 0x1000, 0x100000
+off2vram = lambda o: o - TEXT_OFF + TEXT_VRAM
+vram2off = lambda v: v - TEXT_VRAM + TEXT_OFF
+
+def clean(name):
+    base = name.split('/')[-1]
+    base = re.sub(r'\.(c|cc|cpp|s|S)$', '', base)
+    return re.sub(r'[^A-Za-z0-9_]', '_', base)
+
+def main(elf, outdir):
+    H, fds = load(elf)
+    data = open(elf, 'rb').read()
+    # files with code in .text, ordered by address
+    procs = {}
+    files = []
+    for fd in fds:
+        fp = [(s[3], s[4], s[0]) for s in fd['syms'] if s[0] in (6, 14)]
+        sizes = {}
+        for i, s in enumerate(fd['syms']):
+            if s[0] == 8 and s[2] != 0 and i > 0:
+                pass
+        # stEnd entries following a proc carry its size in value
+        syms = fd['syms']
+        for i, s in enumerate(syms):
+            if s[0] in (6, 14):
+                for t in syms[i + 1:]:
+                    if t[0] == 8 and t[4] == s[4]:
+                        procs[s[3]] = (s[4], t[3], s[0] == 14)
+                        break
+        if fp and 0x100000 <= min(p[0] for p in fp) < 0x2618d0:
+            files.append((min(p[0] for p in fp), fd['name']))
+    files.sort()
+    seen = {}
+    subs = []
+    for vram, name in files:
+        if subs and subs[-1][0] == vram:
+            continue
+        n = clean(name)
+        if n in seen:
+            seen[n] += 1; n = f"{n}_{seen[n]}"
+        else:
+            seen[n] = 0
+        sub = 'lib' if name.startswith(('/usr/local/sce', '../')) else 'game'
+        subs.append((vram, f"{sub}/{n}"))
+    subs[0] = (0x100000, subs[0][1])  # crt0 starts at the top of .text
+    lines = []
+    for vram, path in subs:
+        lines.append(f"          - [0x{vram2off(vram):x}, asm, {path}]")
+    yaml = f"""name: Fatal Frame II (US)
+sha1: {__import__('hashlib').sha1(data).hexdigest()}
+options:
+    basename: SLUS_207.66
+    target_path: SLUS_207.66
+    base_path: ../..
+    asm_path: asm/us
+    src_path: src
+    build_path: build/us
+    asset_path: assets/us
+    ld_script_path: build/us/SLUS_207.66.ld
+    compiler: EEGCC
+    platform: ps2
+    find_file_boundaries: False
+    string_encoding: EUC-JP
+    rodata_string_guesser_level: 0
+    data_string_guesser_level: 0
+    create_undefined_funcs_auto: False
+    create_undefined_syms_auto: True
+    undefined_funcs_auto_path: config/us/undefined_funcs_auto.txt
+    undefined_syms_auto_path: config/us/undefined_syms_auto.txt
+    symbol_addrs_path: config/us/symbol_addrs.txt
+    disasm_unknown: True
+    subalign: null
+    named_regs_for_c_funcs: False
+    gp_value: 0x3476f0
+    ld_bss_is_noload: True
+    ld_align_segment_start: null
+    ld_align_section_vram_end: False
+    ld_align_segment_vram_end: False
+    use_legacy_include_asm: False
+    section_order: [".text", ".data", ".rodata", ".bss"]
+segments:
+    - [0x0, databin, elf_header]
+    - name: main
+      type: code
+      start: 0x1000
+      vram: 0x100000
+      bss_size: 0xd4f4c
+      align: 1
+      subsegments:
+{chr(10).join(lines)}
+          - [0x1628d0, bin, vutext]
+          - [0x16c330, bin, ctors_dtors_reginfo]
+          - [0x16c400, data, data]
+          - [0x20d010, bin, eh_frame]
+          - [0x231500, data, rodata]
+          - [0x240580, bin, gcc_except_table]
+          - [0x240700, bin, lit4]
+          - [0x241900, data, sdata]
+          - {{ start: 0x244f90, type: bss, vram: 0x344000, name: bss }}
+    - [0x244f90, databin, debug_and_symbols]
+    - [0x{len(data):x}]
+"""
+    open(os.path.join(outdir, 'ff2.us.yaml'), 'w').write(yaml)
+    # symbols: every procedure from .mdebug, plus globals from .symtab
+    out = []
+    names = set()
+    addrs = set()
+    for addr, (name, size, static) in sorted(procs.items()):
+        if not (0x100000 <= addr < 0x2618d0) or name in names:
+            continue
+        names.add(name); addrs.add(addr)
+        out.append(f"{name} = 0x{addr:X}; // type:func size:0x{size:X}")
+    # .symtab objects
+    shoff, = struct.unpack_from('<I', data, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from('<HHH', data, 0x2e)
+    secs = [struct.unpack_from('<IIIIIIIIII', data, shoff + i * shentsize) for i in range(shnum)]
+    symtab = [s for s in secs if s[1] == 2][0]
+    strtab = secs[symtab[6]]
+    for i in range(symtab[5] // 16):
+        st_name, val, size, info, other, shndx = struct.unpack_from('<IIIBBH', data, symtab[4] + i * 16)
+        if info & 0xf != 1 or not (0x26b400 <= val < 0x418f4c):
+            continue
+        nm = data[strtab[4] + st_name:data.index(b'\0', strtab[4] + st_name)].decode('latin1')
+        if info >> 4 != 1 and val in addrs:
+            continue
+        if nm in names or val in addrs or not re.match(r'^[A-Za-z_.$][\w.$]*$', nm):
+            continue
+        names.add(nm); addrs.add(val)
+        out.append(f"{nm} = 0x{val:X}; " + (f" // size:0x{size:X}" if size else ""))
+    open(os.path.join(outdir, 'symbol_addrs.txt'), 'w').write("\n".join(out) + "\n")
+    print(len(subs), 'text files,', len(out), 'symbols')
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])
