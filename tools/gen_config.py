@@ -51,8 +51,10 @@ def main(elf, outdir):
         subs.append((vram, f"{sub}/{n}"))
     subs[0] = (0x100000, subs[0][1])  # crt0 starts at the top of .text
     lines = []
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
     for vram, path in subs:
-        lines.append(f"          - [0x{vram2off(vram):x}, asm, {path}]")
+        kind = 'c' if os.path.exists(os.path.join(root, 'src', path + '.c')) else 'asm'
+        lines.append(f"          - [0x{vram2off(vram):x}, {kind}, {path}]")
     yaml = f"""name: Fatal Frame II (US)
 sha1: {__import__('hashlib').sha1(data).hexdigest()}
 options:
@@ -117,6 +119,19 @@ segments:
             continue
         names.add(name); addrs.add(addr)
         out.append(f"{name} = 0x{addr:X}; // type:func size:0x{size:X}")
+    # file-scope variables named in .mdebug (stStatic/stGlobal in data/bss classes)
+    seen_names = {}
+    for fd in fds:
+        for st, sc, idx, val, nm in fd['syms']:
+            if st in (1, 2) and sc in (2, 3, 13, 14, 15) and 0x26b400 <= val < 0x418f4c and nm and not nm.startswith(('_$', '__FRAME')):
+                seen_names.setdefault(nm, set()).add(val)
+    for fd in fds:
+        for st, sc, idx, val, nm in fd['syms']:
+            if st in (1, 2) and sc in (2, 3, 13, 14, 15) and 0x26b400 <= val < 0x418f4c and nm in seen_names:
+                if len(seen_names[nm]) > 1 or nm in names or val in addrs or not re.match(r'^[A-Za-z_][\w]*$', nm):
+                    continue
+                names.add(nm); addrs.add(val)
+                out.append(f"{nm} = 0x{val:X};")
     # .symtab objects
     shoff, = struct.unpack_from('<I', data, 0x20)
     shentsize, shnum, shstrndx = struct.unpack_from('<HHH', data, 0x2e)

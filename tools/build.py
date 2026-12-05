@@ -4,6 +4,10 @@ import subprocess, sys, os, hashlib, re
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 CROSS = os.environ.get('CROSS', 'mips-ps2-decompals-')
+# Fatal Frame II was built with Sony's ee-gcc 2.96 (decomp.me's "ee-gcc2.96"),
+# compiling the game's .c files as C++.
+CC = os.environ.get('EE_GCC', str(Path(__file__).resolve().parent / 'cc/ee-gcc2.96/bin/ee-gcc'))
+CFLAGS = ['-x', 'c++', '-O2', '-G8', '-Iinclude']
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / 'build/us'
 LD = BUILD / 'SLUS_207.66.ld'
@@ -20,6 +24,15 @@ def build_obj(o):
         wrap = o.with_suffix('.s')
         wrap.write_text(f'.section .data\n.incbin "{src}"\n')
         src = wrap
+    if src.suffix == '.c':
+        asm = o.with_suffix('.s')
+        r = subprocess.run([CC, *CFLAGS, '-S', '-o', str(asm), str(src)], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            return f"{src}: {r.stderr[:2000]}"
+        # Sony's own assembler: it expands `move` to `daddu` like the original
+        cmd = [str(Path(CC).parent / 'ee-as'), '-EL', '-G8', '-o', str(o), str(asm)]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        return f"{asm}: {r.stderr[:2000]}" if r.returncode else None
     cmd = [CROSS + 'as', '-no-pad-sections', '-EL', '-march=5900', '-mabi=eabi', '-I', str(ROOT / 'include'), '-o', str(o), str(src)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:

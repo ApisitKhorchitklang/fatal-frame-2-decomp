@@ -40,7 +40,7 @@ segments:
       align: 1
       subsegments:
           - [0x1000, asm, lib/crt0]
-          - [0x1258, asm, game/CBuff]
+          - [0x1258, c, game/CBuff]
           - [0x13f8, asm, game/ChrSort]
           - [0x1948, asm, game/FileSt]
           - [0x1980, asm, game/FurnCtl]
