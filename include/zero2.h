@@ -10,7 +10,7 @@ extern "C" {
 int GetAlignUp(int value, int align);
 }
 
-void SetNextGPhase(GPHASE_ID_ENUM id);
+int SetNextGPhase(GPHASE_ID_ENUM id);
 
 struct MC_SAVE_DATA
 {

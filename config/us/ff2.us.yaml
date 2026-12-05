@@ -286,7 +286,7 @@ segments:
           - [0x1029a8, asm, game/puzzle]
           - [0x1038c0, asm, game/roku_pzl]
           - [0x1063f8, asm, game/save_load_disp]
-          - [0x107ef0, asm, game/savepoint]
+          - [0x107ef0, c, game/savepoint]
           - [0x108198, asm, game/savepoint_disp]
           - [0x108b80, asm, game/savepoint_fade_in]
           - [0x108d18, c, game/savepoint_fade_out]
