@@ -180,7 +180,7 @@ segments:
           - [0x92f20, asm, game/gra3dShadow]
           - [0x95238, asm, game/gra3dTRI2]
           - [0x95690, asm, game/graphics]
-          - [0x995a0, asm, game/heapctrl]
+          - [0x995a0, c, game/heapctrl]
           - [0x997d0, asm, game/hina_pzl]
           - [0x9bae0, asm, game/hit_check_base]
           - [0x9c858, asm, game/hp_bar]
