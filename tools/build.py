@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assemble, link and checksum the US build. Run from the repo root."""
-import subprocess, sys, os, hashlib, re
+import subprocess, sys, os, hashlib, re, struct
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 CROSS = os.environ.get('CROSS', 'mips-ps2-decompals-')
@@ -29,6 +29,7 @@ def build_obj(o):
         r = subprocess.run([CC, *CFLAGS, '-S', '-o', str(asm), str(src)], cwd=ROOT, capture_output=True, text=True)
         if r.returncode:
             return f"{src}: {r.stderr[:2000]}"
+        lit4_to_pool(src, asm)
         # Sony's own assembler: it expands `move` to `daddu` like the original
         cmd = [str(Path(CC).parent / 'ee-as'), '-EL', '-G8', '-o', str(o), str(asm)]
         r = subprocess.run(cmd, capture_output=True, text=True)
@@ -37,6 +38,27 @@ def build_obj(o):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         return f"{src}: {r.stderr[:2000]}"
+
+def lit4_to_pool(src, asm):
+    # ld merged every object's float literals into one .lit4 blob, so a C file
+    # cannot own its literals. A comment `/* lit4: D_xxx D_yyy */` names, in
+    # order, the pool entries that the file's `li.s` loads use. ee-as builds a
+    # value whose low 16 bits are zero with lui + mtc1, so those keep li.s.
+    m = re.search(r'/\* lit4:([^*]*)\*/', src.read_text())
+    if not m:
+        return
+    syms = m.group(1).split()
+    out = []
+    for line in asm.read_text().splitlines():
+        lm = re.match(r'(\s*)li\.s\s+(\$f\d+),(\S+)$', line)
+        if lm and struct.unpack('<I', struct.pack('<f', float(lm.group(3))))[0] & 0xFFFF:
+            sym = syms.pop(0)
+            out.insert(0, f'\t.extern\t{sym}, 4')
+            line = f'{lm.group(1)}lwc1\t{lm.group(2)},{sym}'
+        out.append(line)
+    if syms:
+        raise SystemExit(f'{src}: unused lit4 names {syms}')
+    asm.write_text('\n'.join(out) + '\n')
 
 def patch_ld():
     # .bss starts at its own page-aligned address, not straight after .sdata

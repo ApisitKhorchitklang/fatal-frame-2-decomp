@@ -1,4 +1,5 @@
 #include "zero2.h"
+/* lit4: D_00340134 */
 
 struct SPRT_DAT
 {
@@ -34,7 +35,7 @@ public:
 void CBlinkSwitchVariable_Work(CFilmNo *p) __asm__("Work__t20CBlinkSwitchVariable5Zci_70_i_90_i_15_i_40_");
 
 extern SPRT_DAT n_finder_dat[];
-extern const float D_00340134;
+
 
 void CopySprDToSpr(DISP_SPRT *ds, SPRT_DAT *sd);
 void DispSprD(DISP_SPRT *ds);
@@ -109,6 +110,6 @@ void CFilmNo::Draw(int num, int mode, int x, int y, int unk)
     }
     else
     {
-        SetNumerousDisp(&sd[1], mode, alpha, 6, x + 0x220, y + 0x22, D_00340134, 2, 0);
+        SetNumerousDisp(&sd[1], mode, alpha, 6, x + 0x220, y + 0x22, 0.6f, 2, 0);
     }
 }
