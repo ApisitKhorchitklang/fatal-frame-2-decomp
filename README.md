@@ -8,7 +8,7 @@ No game files are in this repository. You need your own copy of the game.
 
 - The executable is split into 491 source files and 7,805 functions, named from the game's own debug info (`.mdebug`).
 - The build reassembles everything from disassembly and matches the original executable byte for byte.
-- Decompiled to C so far: 21 files in `src/game` (79 functions). The full build with them matches the original.
+- Decompiled to C so far: 21 files in `src/game` (74 functions). The full build with them matches the original.
 - Compiler: Sony's ee-gcc 2.96, with the game's `.c` files compiled as C++ (`-x c++ -O2 -G8`), assembled with its own `ee-as`.
 
 ## Build (Linux)
