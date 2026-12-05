@@ -171,6 +171,11 @@ segments:
             continue
         names.add(name); addrs.add(addr)
         out.append(f"{name} = 0x{addr:X}; // type:func size:0x{size:X}")
+    # weak functions (template instances) that .mdebug does not list
+    for addr, name in sorted(elf_global_funcs(data, 2).items()):
+        if 0x100000 <= addr < 0x2618d0 and name not in names and addr not in addrs:
+            names.add(name); addrs.add(addr)
+            out.append(f"{name} = 0x{addr:X}; // type:func")
     # file-scope variables named in .mdebug (stStatic/stGlobal in data/bss classes)
     seen_names = {}
     for fd in fds:
@@ -204,7 +209,7 @@ segments:
     open(os.path.join(outdir, 'symbol_addrs.txt'), 'w').write("\n".join(out) + "\n")
     print(len(subs), 'text files,', len(lines) - len(subs), 'data parts,', len(out), 'symbols')
 
-def elf_global_funcs(data):
+def elf_global_funcs(data, bind=1):
     shoff, = struct.unpack_from('<I', data, 0x20)
     shentsize, shnum, shstrndx = struct.unpack_from('<HHH', data, 0x2e)
     secs = [struct.unpack_from('<IIIIIIIIII', data, shoff + i * shentsize) for i in range(shnum)]
@@ -213,7 +218,7 @@ def elf_global_funcs(data):
     res = {}
     for i in range(symtab[5] // 16):
         st_name, val, size, info, other, shndx = struct.unpack_from('<IIIBBH', data, symtab[4] + i * 16)
-        if info & 0xf == 2 and info >> 4 == 1:
+        if info & 0xf == 2 and info >> 4 == bind:
             res[val] = data[strtab[4] + st_name:data.index(b'\0', strtab[4] + st_name)].decode('latin1')
     return res
 
