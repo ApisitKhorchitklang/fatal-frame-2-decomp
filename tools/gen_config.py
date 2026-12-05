@@ -160,6 +160,12 @@ segments:
     out = []
     names = set()
     addrs = set()
+    # .mdebug sometimes names a procedure after a weak template instance
+    # defined in the same file; prefer the global name from .symtab.
+    symfuncs = elf_global_funcs(data)
+    for addr, (name, size, static) in list(procs.items()):
+        if addr in symfuncs and symfuncs[addr] != name:
+            procs[addr] = (symfuncs[addr], size, static)
     for addr, (name, size, static) in sorted(procs.items()):
         if not (0x100000 <= addr < 0x2618d0) or name in names:
             continue
@@ -197,6 +203,19 @@ segments:
         out.append(f"{nm} = 0x{val:X}; " + (f" // size:0x{size:X}" if size else ""))
     open(os.path.join(outdir, 'symbol_addrs.txt'), 'w').write("\n".join(out) + "\n")
     print(len(subs), 'text files,', len(lines) - len(subs), 'data parts,', len(out), 'symbols')
+
+def elf_global_funcs(data):
+    shoff, = struct.unpack_from('<I', data, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from('<HHH', data, 0x2e)
+    secs = [struct.unpack_from('<IIIIIIIIII', data, shoff + i * shentsize) for i in range(shnum)]
+    symtab = [s for s in secs if s[1] == 2][0]
+    strtab = secs[symtab[6]]
+    res = {}
+    for i in range(symtab[5] // 16):
+        st_name, val, size, info, other, shndx = struct.unpack_from('<IIIBBH', data, symtab[4] + i * 16)
+        if info & 0xf == 2 and info >> 4 == 1:
+            res[val] = data[strtab[4] + st_name:data.index(b'\0', strtab[4] + st_name)].decode('latin1')
+    return res
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])
