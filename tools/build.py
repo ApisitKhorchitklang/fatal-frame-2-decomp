@@ -50,17 +50,26 @@ def align_data_asm():
     # short of the boundary the next part would start too early.
     for f in (ROOT / 'asm/us/data').rglob('*.s'):
         t = f.read_text()
-        if '.align' in t.split('glabel', 1)[0]:
-            continue
         m = re.search(r'/\* [0-9A-F]+ ([0-9A-F]{8}) ', t) or re.search(r'/\* ([0-9A-F]{8}) \*/', t)
         sec = re.search(r'\.section (\.\w+)[^\n]*', t)
         if not m or not sec:
             continue
         vram = int(m.group(1), 16)
-        n = 4 if sec.group(1) == '.rodata' and vram % 16 == 0 else 3
-        if vram % (1 << n) == 0:
-            t = t.replace(sec.group(0), sec.group(0) + f'\n.align {n}', 1)
-            f.write_text(t)
+        # The next C object may end short of a 16-byte boundary that the
+        # original layout had, so align to 16 wherever the part starts on one.
+        # An alignment the original address already has never moves it.
+        n = 4 if vram % 16 == 0 else 3
+        if vram % (1 << n):
+            continue
+        head, rest = t.split('glabel', 1) if 'glabel' in t else (t, None)
+        if f'.align {n}' in head:
+            continue
+        if '.align 3' in head:
+            head = head.replace('.align 3', f'.align {n}', 1)
+        else:
+            head = head.replace(sec.group(0), sec.group(0) + f'\n.align {n}', 1)
+        t = head + ('glabel' + rest if rest is not None else '')
+        f.write_text(t)
 
 def main():
     patch_ld()
