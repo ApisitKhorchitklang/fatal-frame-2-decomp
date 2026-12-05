@@ -277,3 +277,9 @@ void CFilament::Draw(int x, int y, int alpha, int rot)
     }
     DispSprD(&ds);
 }
+
+/*
+ * Notes: the original keeps alphareg 0x48 in a saved register and reloads
+ * ds.r = 0x80 as a literal each time; it also keeps the sprite pointer and
+ * subtracts 0xF60 (try &sd[core - 123]). The auto/hint branch layout still differs.
+ */
