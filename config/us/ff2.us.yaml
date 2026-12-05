@@ -312,7 +312,7 @@ segments:
           - [0x1207b8, c, game/title_album]
           - [0x120828, asm, game/title_disp]
           - [0x121658, asm, game/title_menu]
-          - [0x121b00, asm, game/title_movie]
+          - [0x121b00, c, game/title_movie]
           - [0x121da8, c, game/title_top]
           - [0x121ef8, asm, game/unit_ctl]
           - [0x1225a8, asm, game/utility]
