@@ -12,4 +12,10 @@ int GetAlignUp(int value, int align);
 
 void SetNextGPhase(GPHASE_ID_ENUM id);
 
+struct MC_SAVE_DATA
+{
+    void *addr;
+    int size;
+};
+
 #endif
