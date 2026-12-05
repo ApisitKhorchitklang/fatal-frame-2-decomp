@@ -33,6 +33,33 @@ def named_anchors(H, fds):
             out.append((val, ifd))
     return out
 
+LO_OPS = (0x09, 0x19, 0x20, 0x21, 0x23, 0x24, 0x25, 0x28, 0x29, 0x2b, 0x31, 0x39, 0x37, 0x3f, 0x1e, 0x1f, 0x27)
+
+def word(elf, a):
+    return struct.unpack_from('<I', elf, a - 0x100000 + 0x1000)[0]
+
+def branch_target(elf, a):
+    """Target of the branch at a, or None if it is not a branch."""
+    w = word(elf, a)
+    op = w >> 26
+    rt = (w >> 16) & 31
+    off = (w & 0xffff) - 0x10000 if w & 0x8000 else w & 0xffff
+    if op in (0x04, 0x05, 0x06, 0x07, 0x14, 0x15, 0x16, 0x17) or (op == 0x01 and rt in (0, 1, 2, 3)):
+        return a + 4 + off * 4
+    return None
+
+def find_lo(elf, a, reg):
+    """First use of reg as the base of an addiu/load/store from a on."""
+    for k in range(8):
+        w = word(elf, a + 4 * k)
+        op = w >> 26; rs = (w >> 21) & 31; rt = (w >> 16) & 31
+        if op in LO_OPS and rs == reg:
+            imm = w & 0xffff
+            return imm - 0x10000 if imm & 0x8000 else imm
+        if op in LO_OPS and rt == reg and op not in (0x28, 0x29, 0x2b, 0x3f, 0x39):
+            return None  # reg overwritten
+    return None
+
 def code_refs(elf, text_ranges):
     """text_ranges: sorted list of (vram start, vram end, fd index)."""
     starts = [r[0] for r in text_ranges]
@@ -46,6 +73,12 @@ def code_refs(elf, text_ranges):
             simm = imm - 0x10000 if imm & 0x8000 else imm
             if op == 0x0f:
                 hi[rt] = imm << 16
+                tgt = branch_target(elf, a - 4)
+                if tgt is not None and s <= tgt < e:
+                    # lui in a branch delay slot: the low half is at the target
+                    lo = find_lo(elf, tgt, rt)
+                    if lo is not None and section_of(((imm << 16) + lo) & 0xffffffff):
+                        refs.append((((imm << 16) + lo) & 0xffffffff, fdi))
                 continue
             if op == 0 and (w & 0x3f) in (0x21, 0x2d) and (rs in hi) != (rt in hi):
                 hi[rd] = hi[rs] if rs in hi else hi[rt]

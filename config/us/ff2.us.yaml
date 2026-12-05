@@ -205,7 +205,7 @@ segments:
           - [0xad428, asm, game/map_rectangle]
           - [0xae840, c, game/map_reverb]
           - [0xae8e8, c, game/mc]
-          - [0xae970, asm, game/mc_check]
+          - [0xae970, c, game/mc_check]
           - [0xaeaf0, asm, game/mc_check_broken]
           - [0xaecf0, asm, game/mc_check_card]
           - [0xaf040, asm, game/mc_check_dir]
@@ -213,13 +213,13 @@ segments:
           - [0xaf3e8, c, game/mc_close]
           - [0xaf550, c, game/mc_cmn]
           - [0xaf600, asm, game/mc_del_all_file]
-          - [0xaf898, asm, game/mc_del_dir]
+          - [0xaf898, c, game/mc_del_dir]
           - [0xaf9e8, asm, game/mc_del_file]
-          - [0xafbf8, asm, game/mc_format]
+          - [0xafbf8, c, game/mc_format]
           - [0xafd70, asm, game/mc_icon]
           - [0xaff40, asm, game/mc_icon_sys]
           - [0xb0148, asm, game/mc_load]
-          - [0xb02f0, asm, game/mc_make]
+          - [0xb02f0, c, game/mc_make]
           - [0xb0470, asm, game/mc_make_all_file]
           - [0xb06e0, asm, game/mc_make_dir]
           - [0xb08b0, asm, game/mc_make_file]
@@ -864,19 +864,20 @@ segments:
           - [0x2396d0, rodata, game/map_camera]
           - [0x239790, rodata, game/map_height_rodata1]
           - [0x239798, rodata, game/map_hit_check]
-          - [0x2397a8, rodata, game/mc_check]
+          - [0x2397a8, .rodata, game/mc_check]
           - [0x2397c8, rodata, game/mc_check_broken]
           - [0x2397f0, rodata, game/mc_check_card]
           - [0x239838, rodata, game/mc_check_dir]
           - [0x2398a8, .rodata, game/mc_close]
           - [0x2398c8, rodata, game/mc_del_all_file]
-          - [0x2398f0, rodata, game/mc_del_dir]
+          - [0x2398f0, .rodata, game/mc_del_dir]
           - [0x239910, rodata, game/mc_del_file]
-          - [0x239970, rodata, game/mc_format]
+          - [0x239970, .rodata, game/mc_format]
+          - [0x239990, rodata, game/mc_icon]
           - [0x2399b0, rodata, game/mc_icon_sys]
           - [0x2399d0, rodata, game/mc_iconsys_dat]
           - [0x239a80, rodata, game/mc_load]
-          - [0x239ab8, rodata, game/mc_make]
+          - [0x239ab8, .rodata, game/mc_make]
           - [0x239b10, rodata, game/mc_make_all_file]
           - [0x239bb8, rodata, game/mc_make_dir]
           - [0x239c00, rodata, game/mc_make_file]
@@ -889,6 +890,8 @@ segments:
           - [0x23a3c8, rodata, game/mdlact]
           - [0x23a3d8, rodata, game/menu_rodata1]
           - [0x23a7d0, rodata, game/menu_cam_edit_rodata3]
+          - [0x23a9c0, rodata, lib/eecdvd_3]
+          - [0x23a9d8, rodata, game/menu_cam_edit_rodata4]
           - [0x23aa10, rodata, game/menu_cam_main]
           - [0x23aa68, rodata, game/menu_cam_top_rodata1]
           - [0x23ab98, rodata, game/menu_cmn_rodata1]
@@ -968,7 +971,7 @@ segments:
           - [0x23dfc0, rodata, game/zero2_util]
           - [0x23dff0, rodata, game/snd_stream]
           - [0x23e0b8, rodata, lib/eecdvd_1_rodata1]
-          - [0x23e288, rodata, lib/eecdvd_3]
+          - [0x23e288, rodata, lib/eecdvd_3_rodata1]
           - [0x23e2c8, rodata, game/libdma_rodata1]
           - [0x23e340, rodata, game/devvu0]
           - [0x23e358, rodata, game/thread_rodata1]
@@ -1154,14 +1157,14 @@ segments:
           - [0x243068, sdata, game/map_camera_sdata1]
           - [0x243094, sdata, game/map_height_sdata2]
           - [0x2430bc, sdata, game/map_rectangle_sdata1]
-          - [0x2430cc, sdata, game/mc_icon]
+          - [0x2430cc, sdata, game/mc_icon_sdata1]
           - [0x2430d0, sdata, game/mc_set_data_sdata3]
           - [0x243110, sdata, game/mc_title_dat_sdata2]
           - [0x243138, sdata, game/mdlact_sdata1]
           - [0x243168, sdata, game/mdldat_sdata1]
           - [0x24400c, sdata, game/mdlwork]
           - [0x244040, sdata, game/menu_sdata2]
-          - [0x24405c, sdata, game/menu_cam_edit_sdata4]
+          - [0x24405c, sdata, game/menu_cam_edit_sdata5]
           - [0x244088, sdata, game/menu_cam_main_sdata1]
           - [0x2440d8, sdata, game/menu_cam_top_sdata2]
           - [0x244100, sdata, game/menu_cmn_sdata2]
@@ -1295,7 +1298,7 @@ segments:
           - { start: 0x244f90, type: sbss, vram: 0x344288, name: game/map_reverb_sbss1 }
           - { start: 0x244f90, type: sbss, vram: 0x344290, name: game/mc_check_card_sbss1 }
           - { start: 0x244f90, type: sbss, vram: 0x344298, name: game/mc_close_sbss1 }
-          - { start: 0x244f90, type: sbss, vram: 0x3442a0, name: game/menu_cam_edit_sbss5 }
+          - { start: 0x244f90, type: sbss, vram: 0x3442a0, name: game/menu_cam_edit_sbss6 }
           - { start: 0x244f90, type: sbss, vram: 0x3442b8, name: game/menu_cam_main_sbss2 }
           - { start: 0x244f90, type: sbss, vram: 0x3442c0, name: game/menu_cam_top_sbss3 }
           - { start: 0x244f90, type: sbss, vram: 0x3442d0, name: game/menu_file_sbss5 }
@@ -1442,7 +1445,7 @@ segments:
           - { start: 0x244f90, type: bss, vram: 0x403998, name: game/mc_del_dir_bss1 }
           - { start: 0x244f90, type: bss, vram: 0x4039a8, name: game/mc_del_file_bss1 }
           - { start: 0x244f90, type: bss, vram: 0x4039f0, name: game/mc_format_bss1 }
-          - { start: 0x244f90, type: bss, vram: 0x403a00, name: game/mc_icon_bss1 }
+          - { start: 0x244f90, type: bss, vram: 0x403a00, name: game/mc_icon_bss2 }
           - { start: 0x244f90, type: bss, vram: 0x403a18, name: game/mc_icon_sys_bss1 }
           - { start: 0x244f90, type: bss, vram: 0x403df0, name: game/mc_load_bss1 }
           - { start: 0x244f90, type: bss, vram: 0x403e40, name: game/mc_make_bss1 }
@@ -1457,7 +1460,7 @@ segments:
           - { start: 0x244f90, type: bss, vram: 0x404010, name: game/mem_util }
           - { start: 0x244f90, type: bss, vram: 0x404028, name: game/memo }
           - { start: 0x244f90, type: bss, vram: 0x4040c8, name: game/menu_bss3 }
-          - { start: 0x244f90, type: bss, vram: 0x4040e0, name: game/menu_cam_edit_bss6 }
+          - { start: 0x244f90, type: bss, vram: 0x4040e0, name: game/menu_cam_edit_bss7 }
           - { start: 0x244f90, type: bss, vram: 0x404120, name: game/menu_cmn_bss3 }
           - { start: 0x244f90, type: bss, vram: 0x404130, name: game/menu_file_bss6 }
           - { start: 0x244f90, type: bss, vram: 0x404688, name: game/menu_item_bss4 }
