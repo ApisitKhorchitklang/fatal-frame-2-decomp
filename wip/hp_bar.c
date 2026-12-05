@@ -1,4 +1,5 @@
 #include "zero2.h"
+/* lit4: D_003402A0 D_003402A4 D_003402A8 D_003402AC */
 
 struct SPRT_DAT
 {
@@ -48,15 +49,35 @@ public:
 };
 
 extern float disp_hp_per;
-extern float D_003402A0;
-extern float D_003402A4;
-extern float D_003402A8;
-extern float D_003402AC;
 extern SPRT_DAT n_finder_dat[];
 
 float PlayerGetNowHPPercentage(void);
 void CopySprDToSpr(DISP_SPRT *ds, SPRT_DAT *sd);
 void DispSprD(DISP_SPRT *ds);
+
+static inline float StepTo(float cur, float target, float max)
+{
+    float d = __builtin_fabsf(target - cur);
+
+    if (max < d)
+    {
+        d = max;
+    }
+    return (cur < target) ? cur + d : cur - d;
+}
+
+static inline float ClampF(float v, float a, float b)
+{
+    if (a < v)
+    {
+        return a;
+    }
+    if (v < b)
+    {
+        return b;
+    }
+    return v;
+}
 
 void SyncHpBar(void)
 {
@@ -75,26 +96,21 @@ void CHpBar::Draw(int x, int y, int alpha)
     float fy;
     float bx;
     float w;
+    float h;
     int a = (alpha * wrk.val) / 128;
 
     now = PlayerGetNowHPPercentage();
-    disp = disp_hp_per;
-    if (now != disp)
+    if (now != disp_hp_per)
     {
+        disp = disp_hp_per;
         step = __builtin_fabsf(now - disp);
-        step = (D_003402A0 < step) ? D_003402A0 : step;
+        step = (0.009999999776482582f < step) ? 0.009999999776482582f : step;
         v = (disp < now) ? disp + step : disp - step;
-        if (1.0f < v)
-        {
-            disp_hp_per = 1.0f;
-        }
-        else
-        {
-            disp_hp_per = (v < 0.0f) ? 0.0f : v;
-        }
+        disp_hp_per = ClampF(v, 1.0f, 0.0f);
     }
 
     sd = &n_finder_dat[131];
+    h = 18.0f;
     fx = x;
     fy = y;
 
@@ -106,7 +122,7 @@ void CHpBar::Draw(int x, int y, int alpha)
     ds.alpha = a;
     DispSprD(&ds);
 
-    bx = fx + D_003402A4;
+    bx = fx + 579.0f;
     CopySprDToSpr(&ds, &sd[1]);
     ds.x += fx;
     ds.y += fy;
@@ -116,7 +132,7 @@ void CHpBar::Draw(int x, int y, int alpha)
     DispSprD(&ds);
 
     CopySprDToSpr(&ds, &sd[-3]);
-    fy += D_003402A8;
+    fy += 389.0f;
     ds.alphareg = 0x44;
     ds.tex1 = 0x10A000118;
     ds.alpha = a;
@@ -125,12 +141,12 @@ void CHpBar::Draw(int x, int y, int alpha)
     ds.scw = 1.0f;
     ds.crx = bx;
     ds.cry = fy;
-    ds.sch = -18.0f;
+    ds.sch = -h;
     DispSprD(&ds);
 
-    w = disp_hp_per * 18.0f;
+    h = disp_hp_per * h;
     CopySprDToSpr(&ds, &sd[-2]);
-    fx += D_003402AC;
+    fx += 581.0f;
     ds.tex1 = 0x10A000118;
     ds.alphareg = 0x48;
     ds.alpha = a;
@@ -138,7 +154,7 @@ void CHpBar::Draw(int x, int y, int alpha)
     ds.scw = 1.0f;
     ds.crx = fx;
     ds.x = fx;
-    ds.sch = -w;
+    ds.sch = -h;
     ds.cry = fy;
     DispSprD(&ds);
 
@@ -147,7 +163,7 @@ void CHpBar::Draw(int x, int y, int alpha)
     ds.alphareg = 0x48;
     ds.alpha = a;
     ds.scw = 1.0f;
-    ds.sch = -w;
+    ds.sch = -h;
     ds.crx = bx;
     ds.cry = fy;
     ds.x = bx;
