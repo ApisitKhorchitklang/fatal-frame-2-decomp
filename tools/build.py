@@ -45,7 +45,7 @@ def patch_ld():
     LD.write_text(t)
 
 def align_data_asm():
-    # gcc aligns each object's .data/.sdata to 8 and .rodata to 16. The split
+    # gcc aligns each object's .data/.sdata to 8 and .rodata to 8 or 16. The split
     # data files carry no alignment of their own, so after a C object that ends
     # short of the boundary the next part would start too early.
     for f in (ROOT / 'asm/us/data').rglob('*.s'):
@@ -57,7 +57,7 @@ def align_data_asm():
         if not m or not sec:
             continue
         vram = int(m.group(1), 16)
-        n = 4 if sec.group(1) == '.rodata' else 3
+        n = 4 if sec.group(1) == '.rodata' and vram % 16 == 0 else 3
         if vram % (1 << n) == 0:
             t = t.replace(sec.group(0), sec.group(0) + f'\n.align {n}', 1)
             f.write_text(t)
