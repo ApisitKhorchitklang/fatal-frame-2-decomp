@@ -175,8 +175,8 @@ void CSPChance::Draw(int x, int y, int alpha)
     CopySprDToSpr(&ds, &sd[1]);
     ds.x += fx;
     ds.y += fy;
-    ds.tex1 = 0x10A000118;
     ds.alphareg = 0x48;
+    ds.tex1 = 0x10A000118;
     ds.alpha = a;
     DispSprD(&ds);
 }
