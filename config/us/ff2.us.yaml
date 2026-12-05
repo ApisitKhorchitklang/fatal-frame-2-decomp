@@ -190,7 +190,7 @@ segments:
           - [0xa0c28, asm, game/kai_pzl]
           - [0xa1e08, asm, game/kaza2_pzl]
           - [0xa4210, asm, game/kaza_pzl]
-          - [0xa6308, asm, game/key_cnf]
+          - [0xa6308, c, game/key_cnf]
           - [0xa64a8, c, game/level_gem]
           - [0xa6528, asm, game/loadgame]
           - [0xa7dd8, asm, game/loading]
@@ -327,7 +327,7 @@ segments:
           - [0x126158, asm, game/stream_auto]
           - [0x127950, asm, game/snd_bank]
           - [0x128390, asm, game/snd_3d]
-          - [0x128a58, asm, game/cddat]
+          - [0x128a58, c, game/cddat]
           - [0x128be8, asm, game/snd]
           - [0x129110, asm, game/snd_pcmstream]
           - [0x129628, asm, game/cmp_eeiop]
@@ -1344,7 +1344,7 @@ segments:
           - { start: 0x244f90, type: sbss, vram: 0x3444c8, name: game/stream_auto }
           - { start: 0x244f90, type: sbss, vram: 0x3444dc, name: game/snd_bank }
           - { start: 0x244f90, type: sbss, vram: 0x3444f0, name: game/snd_3d_sbss1 }
-          - { start: 0x244f90, type: sbss, vram: 0x344500, name: game/cddat }
+          - { start: 0x244f90, type: .sbss, vram: 0x344500, name: game/cddat }
           - { start: 0x244f90, type: sbss, vram: 0x344518, name: game/snd_sbss1 }
           - { start: 0x244f90, type: sbss, vram: 0x344528, name: game/cmp_eeiop_sbss1 }
           - { start: 0x244f90, type: sbss, vram: 0x344538, name: game/snd_util }

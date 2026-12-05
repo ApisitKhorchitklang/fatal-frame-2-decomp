@@ -45,14 +45,14 @@ def patch_ld():
     LD.write_text(t)
 
 def align_data_asm():
-    # gcc aligns each object's .data/.sdata to 8 and .rodata to 8 or 16. The split
+    # gcc aligns each object's .data/.sdata/.sbss/.bss to 8 and .rodata to 8 or 16. The split
     # data files carry no alignment of their own, so after a C object that ends
     # short of the boundary the next part would start too early.
     for f in (ROOT / 'asm/us/data').rglob('*.s'):
         t = f.read_text()
         if '.align' in t.split('glabel', 1)[0]:
             continue
-        m = re.search(r'/\* [0-9A-F]+ ([0-9A-F]{8}) ', t)
+        m = re.search(r'/\* [0-9A-F]+ ([0-9A-F]{8}) ', t) or re.search(r'/\* ([0-9A-F]{8}) \*/', t)
         sec = re.search(r'\.section (\.\w+)[^\n]*', t)
         if not m or not sec:
             continue
