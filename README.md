@@ -33,6 +33,23 @@ A C file always provides its own `.rodata` (strings, jump tables). If it also de
 
 Notes: the game's `.c` files are C++, so functions get C++ names unless they are inside `extern "C"`. A call at the end of a function becomes a tail call only when its value is returned.
 
+## Draft C (unverified)
+
+`docs/drafts` holds hand-written C guesses for files not yet in `src/game`. They were read by hand from the disassembly and have **not** been compiled or matched. Use them as a starting point, not as finished code.
+
+| Draft | Covers |
+|---|---|
+| [CBuff](docs/drafts/CBuff_draft.md) | CBuff |
+| [ChrSort](docs/drafts/ChrSort_draft.md) | ChrSort |
+| [FileSt / FurnCtl part 1](docs/drafts/FileSt_FurnCtl_part1_draft.md) | FileSt, start of FurnCtl |
+| [FurnCtl part 2](docs/drafts/FurnCtl_part2_draft.md) | FurnCtl |
+| [FurnCtl part 3](docs/drafts/FurnCtl_part3_draft.md) | FurnCtl (end) |
+| [FurnLoad](docs/drafts/FurnLoad_draft.md) | FurnLoad |
+| [IngameScene](docs/drafts/IngameScene_draft.md) | IngameScene |
+| [StoryScene](docs/drafts/StoryScene_draft.md) | StoryScene |
+| [MapAnim part 1](docs/drafts/MapAnim_part1_draft.md) | MapAnim 0x101F18–0x102494 |
+| [MapAnim part 2](docs/drafts/MapAnim_part2_draft.md) | MapAnim 0x102498–0x102AFF |
+
 ## Credits
 
 The project layout and `include/macro.inc` follow [Himuro](https://github.com/Mikompilation/Himuro), the Fatal Frame 1 decompilation (MIT).
