@@ -37,18 +37,30 @@ Notes: the game's `.c` files are C++, so functions get C++ names unless they are
 
 `docs/drafts` holds hand-written C guesses for files not yet in `src/game`. They were read by hand from the disassembly and have **not** been compiled or matched. Use them as a starting point, not as finished code.
 
-| Draft | Covers |
+### Draft progress
+
+| | Functions |
 |---|---|
-| [CBuff](docs/drafts/CBuff_draft.md) | CBuff |
-| [ChrSort](docs/drafts/ChrSort_draft.md) | ChrSort |
-| [FileSt / FurnCtl part 1](docs/drafts/FileSt_FurnCtl_part1_draft.md) | FileSt, start of FurnCtl |
-| [FurnCtl part 2](docs/drafts/FurnCtl_part2_draft.md) | FurnCtl |
-| [FurnCtl part 3](docs/drafts/FurnCtl_part3_draft.md) | FurnCtl (end) |
-| [FurnLoad](docs/drafts/FurnLoad_draft.md) | FurnLoad |
-| [IngameScene](docs/drafts/IngameScene_draft.md) | IngameScene |
-| [StoryScene](docs/drafts/StoryScene_draft.md) | StoryScene |
-| [MapAnim part 1](docs/drafts/MapAnim_part1_draft.md) | MapAnim 0x101F18–0x102494 |
-| [MapAnim part 2](docs/drafts/MapAnim_part2_draft.md) | MapAnim 0x102498–0x102AFF |
+| Drafted in total | 122 |
+| Already matched in `src/game` (CBuff, FileSt) | 7 |
+| Drafts still useful | **115** |
+| Whole game | 7,805 |
+
+Last updated: MapManim part 1.
+
+| Draft | Functions | Covers | Notes |
+|---|---|---|---|
+| [CBuff](docs/drafts/CBuff_draft.md) | 6 | CBuff | Already matched in `src/game/CBuff.c` |
+| [ChrSort](docs/drafts/ChrSort_draft.md) | 17 | ChrSort | |
+| [FileSt / FurnCtl part 1](docs/drafts/FileSt_FurnCtl_part1_draft.md) | 1 + 12 | FileSt, start of FurnCtl | FileSt already matched in `src/game/FileSt.c` |
+| [FurnCtl part 2](docs/drafts/FurnCtl_part2_draft.md) | 11 | FurnCtl | |
+| [FurnCtl part 3](docs/drafts/FurnCtl_part3_draft.md) | 13 | FurnCtl (end) | FurnCtl complete (36) |
+| [FurnLoad](docs/drafts/FurnLoad_draft.md) | 9 | FurnLoad | |
+| [IngameScene](docs/drafts/IngameScene_draft.md) | 4 | IngameScene | |
+| [StoryScene](docs/drafts/StoryScene_draft.md) | 21 | StoryScene | |
+| [MapAnim part 1](docs/drafts/MapAnim_part1_draft.md) | 13 | MapAnim 0x101F18–0x102494 | |
+| [MapAnim part 2](docs/drafts/MapAnim_part2_draft.md) | 7 | MapAnim 0x102498–0x102AFF | MapAnim complete (20) |
+| [MapManim part 1](docs/drafts/MapManim_part1_draft.md) | 8 | MapManim 0x102B00–0x102D7F | |
 
 ## Credits
 
