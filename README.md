@@ -41,12 +41,12 @@ Notes: the game's `.c` files are C++, so functions get C++ names unless they are
 
 | | Functions |
 |---|---|
-| Drafted in total | 122 |
+| Drafted in total | 133 |
 | Already matched in `src/game` (CBuff, FileSt) | 7 |
-| Drafts still useful | **115** |
+| Drafts still useful | **126** |
 | Whole game | 7,805 |
 
-Last updated: MapManim part 1.
+Last updated: MapManim part 2.
 
 | Draft | Functions | Covers | Notes |
 |---|---|---|---|
@@ -61,6 +61,7 @@ Last updated: MapManim part 1.
 | [MapAnim part 1](docs/drafts/MapAnim_part1_draft.md) | 13 | MapAnim 0x101F18–0x102494 | |
 | [MapAnim part 2](docs/drafts/MapAnim_part2_draft.md) | 7 | MapAnim 0x102498–0x102AFF | MapAnim complete (20) |
 | [MapManim part 1](docs/drafts/MapManim_part1_draft.md) | 8 | MapManim 0x102B00–0x102D7F | |
+| [MapManim part 2](docs/drafts/MapManim_part2_draft.md) | 11 | MapManim 0x102D80–0x10325B | MapManim complete (19) |
 
 ## Credits
 
